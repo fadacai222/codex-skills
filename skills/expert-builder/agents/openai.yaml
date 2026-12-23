@@ -1,0 +1,4 @@
+interface:
+  display_name: "专家构建师"
+  short_description: "按岗位需求复用已有技能，创建和实测可持续改进的专业助手"
+  default_prompt: "用 $expert-builder 创建一名面向巴西市场的 Meta 广告投流专家，负责分析 WhatsApp 获客成本并给出优化建议。"

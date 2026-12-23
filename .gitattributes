@@ -1,0 +1,5 @@
+* text=auto
+*.cmd text eol=crlf
+skills/ui-ux-engineer/impeccable/scripts/impeccable text eol=lf
+*.csv -text
+*.json -text

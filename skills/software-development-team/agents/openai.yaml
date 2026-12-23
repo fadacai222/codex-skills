@@ -1,0 +1,6 @@
+interface:
+  display_name: "大型软件开发团队"
+  short_description: "小改动直接处理，复杂项目按需分工，完成开发、审查、测试与交付"
+
+policy:
+  allow_implicit_invocation: true

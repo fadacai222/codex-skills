@@ -1,0 +1,7 @@
+interface:
+  display_name: "UI/UX工程师"
+  short_description: "评审交互、设计原型、实现并验证界面，新建 Web 后台默认用 Ant Design"
+  default_prompt: "使用 $ui-ux-engineer 沿用项目规范优化当前界面，走通用户的主要操作，说明改动和实际验证的结果。"
+
+policy:
+  allow_implicit_invocation: true
