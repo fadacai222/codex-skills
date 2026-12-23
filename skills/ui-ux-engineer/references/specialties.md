@@ -1,6 +1,6 @@
 # 设计场景与工具
 
-脚本相对当前 `ui-ux-engineer/SKILL.md` 所在目录定位。PowerShell 示例中 `$ui` 为该目录，按实际安装位置赋值，命令按需选一条。
+PowerShell 示例的 `$ui` 指当前 `ui-ux-engineer/SKILL.md` 所在目录。按需选一条命令。
 
 ## 资讯阅读
 
@@ -8,18 +8,17 @@
 
 ## Lucian 交互组件
 
-[离线图库](../lucian/gallery.zip)含 480 个组件。[检索器](../lucian/lookup.py)只需 Python 3 标准库。
+[离线图库](../lucian/gallery.zip)含 480 个组件。[检索器](../lucian/lookup.py)仅用 Python 3 标准库。
 
 ```powershell
 $lucian = Join-Path $ui 'lucian/lookup.py'
-python -B -X utf8 $lucian "上传失败重试" -n 1
-python -B -X utf8 $lucian "https://uxui.skyagentai.xyz/#075"
+python -B -X utf8 $lucian "文件没传上去，能再试一次吗" -n 1
 python -B -X utf8 $lucian 75 --part js
 ```
 
-- 先明确要改善的动作。重复装饰直接删减。中文可连写，先取一条，不确定时省略 `-n 1` 看至多三条。按触发、反馈和恢复路径选。分项参考只说明局部行为，例如下拉多选沿用项目选择器，单选示例不能代替多选。无合适项时沿用原方案。
-- 指定编号或链接直接读取，缺号核对原链接。方案优先用摘要，实施复用已选编号，按需取 `--part html`、`css`、`js` 或 `code`。共享主题用 `tokens`。体验原例用 `--preview 新文件.html`。用户指定多项时按要求处理。
-- 保留原控件、事件、数据和可访问性语义。`--ux-*` 映射到项目主题，样式限于组件。演示进度换成真实状态。上传仅有开始与结束事件时，先显示进行中，收到成功响应才完成。
+- 用中文描述对象、动作和结果，按触发、反馈与恢复路径选。首条偏题才改用短词或去掉 `-n 1` 比较三条。分项参考不能证明组合可用。多选下拉沿用项目多选控件。纯装饰优先删减。
+- 方案用摘要。确定编号后直接取 `--part html`、`css`、`js` 或 `code`，也可传带 `#编号` 的链接。主题用 `tokens`，预览用 `--preview 新文件.html`。用户指定多项时按要求处理。
+- 保留控件、事件和无障碍语义，`--ux-*` 映射到项目主题，样式限于组件。借用 #008 时，剪贴板写入成功才显示对勾，失败可重试。借用 #075 时，无进度数据只显示进行中，收到成功响应再完成。
 - 原生端借用交互行为。iOS、Android 用系统控件的焦点与读屏语义，桌面端保留键盘导航和窗口状态。按需验证窄屏、明暗主题与减少动态效果。
 - 复用代码保留组件编号、许可注释及 [MIT 许可](../lucian/LICENSE)。[中文源库](https://github.com/luo1989/lucian-uxui-zh) · [上游说明](https://github.com/Seokwoooo/lucian-uxui)
 

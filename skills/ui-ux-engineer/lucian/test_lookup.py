@@ -39,13 +39,62 @@ class LookupTests(unittest.TestCase):
         rows = lookup.search(self.catalog, "FAQ Accordion")
         self.assertEqual([row["id"] for row in rows], ["044", "424"])
 
-    def test_no_unrelated_uploads(self):
-        for query in ("下载失败重试", "上传未知动作", "天气预报"):
+    def test_colloquial_queries_keep_the_action_and_object(self):
+        for query, expected in {
+            "复制完弹个已复制的提示": {"008"},
+            "复制命令后图标变成勾": {"008", "272"},
+            "拷贝完成提示": {"008"},
+            "点击小眼睛显示密码": {"036", "062", "403"},
+            "登录时想看清输入的密码": {"062", "403"},
+            "聊天框打字多了自动变高": {"452"},
+            "评论框自动撑高，顺便显示字数": {"028"},
+            "发布按钮点完转圈，成功打勾": {"438"},
+            "文件没传上去，能再试一次吗": {"075", "032"},
+            "验证码填错了抖一下再清空": {"026", "406"},
+            "复制后能不能给个反馈": {"008"},
+            "把文件拖进去上传": {"032", "432"},
+            "验证码能整串粘贴吗": {"026", "406"},
+            "侧栏能收起来吗": {"040", "417"},
+            "聊天输入框会不会自己变高": {"452"},
+        }.items():
+            with self.subTest(query=query):
+                best, = lookup.search(self.catalog, query, limit=1)
+                self.assertIn(best["id"], expected)
+
+    def test_excerpt_explains_the_match(self):
+        for query, prefix, action in (
+            ("复制成功提示", "#008", "已复制"),
+            ("密码显示隐藏", "#036", "露出密码"),
+            ("聊天输入框自动扩高", "#452", "逐行长高"),
+            ("按钮加载状态", "#438", "旋转圆环"),
+        ):
+            with self.subTest(query=query):
+                line, = cli(query, "-n", "1").splitlines()
+                self.assertTrue(line.startswith(prefix))
+                self.assertIn(action, line)
+
+    def test_specific_intent_beats_generic_feedback(self):
+        for query, expected in {
+            "按钮加载失败重试": "090",
+            "按钮 loading 状态": "438",
+            "查看密码强度": "036",
+            "密码错误时显示提示": "062",
+            "底部弹窗": "336",
+            "手机验证码": "026",
+        }.items():
+            with self.subTest(query=query):
+                self.assertEqual(lookup.search(self.catalog, query)[0]["id"], expected)
+
+    def test_no_unrelated_matches(self):
+        for query in ("下载失败重试", "下载失败后重新下载", "上传未知动作", "天气预报",
+                      "复制失败提示", "复制失败后重试", "复制不成功怎么办"):
             self.assertEqual(lookup.search(self.catalog, query), [])
+        for query in ("复制失败", "复制不成功", "复制失败提示"):
+            self.assertNotIn("#", cli(query, "-n", "1"))
 
     def test_partial_references_are_labelled(self):
         self.assertEqual(lookup.search(self.catalog, "多选下拉"), [])
-        for query in ("多选下拉", "多选 下拉", "下拉多选"):
+        for query in ("多选下拉", "多选 下拉", "下拉多选", "下拉框里一次选好几个"):
             out = cli(query)
             self.assertIn("分项参考", out)
             self.assertIn("多选 · #019", out)

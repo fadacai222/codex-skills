@@ -415,12 +415,36 @@ _SYNONYMS = {
     "表单校验": "form inline validation",
     "表单验证": "form inline validation",
     "表單驗證": "form inline validation",
+    "密码显隐": "password visibility",
+    "密码显示": "password visibility",
+    "密码隐藏": "password visibility",
+    "密码可见": "password visibility",
+    "显示密码": "password visibility",
+    "隐藏密码": "password visibility",
+    "查看密码": "password visibility",
+    "切换明文": "password visibility",
+    "顯示密碼": "password visibility",
+    "密碼顯示": "password visibility",
+    "隱藏密碼": "password visibility",
+    "查看密碼": "password visibility",
+    "复制成功": "success feedback",
+    "已复制": "success feedback",
+    "複製成功": "success feedback",
+    "已複製": "success feedback",
+    "成功提示": "success feedback",
+    "成功后提示": "success feedback",
+    "成功的提示": "success feedback",
+    "成功反馈": "success feedback",
     "错误提示": "error messages",
     "错误汇总": "error summary",
     "提交失败": "failed submit",
     "保留输入": "preserve input",
     "重复提交": "double submission",
+    "重复点击": "loading buttons",
     "提交反馈": "submit feedback",
+    "提交中": "submit feedback",
+    "正在提交": "submit feedback",
+    "按钮提交中": "loading buttons",
     "未保存": "unsaved changes",
     "批量操作": "bulk actions",
     "加载状态": "loading states",
@@ -432,6 +456,9 @@ _SYNONYMS = {
     "下载进度": "progress indicators",
     "重试": "error recovery",
     "重試": "error recovery",
+    "再试": "error recovery",
+    "再試": "error recovery",
+    "重新尝试": "error recovery",
     "错误恢复": "error recovery",
     "操作撤销": "undo reversible actions",
     "拖拽": "dragging movements",
@@ -598,6 +625,9 @@ def _synonym_rule(variant, canonical):
     if _CJK_CHAR_RE.search(variant):
         left = r"(?<![A-Za-z0-9_])" if _ASCII_WORD_RE.match(variant[0]) else ""
         right = r"(?![A-Za-z0-9_])" if _ASCII_WORD_RE.match(variant[-1]) else ""
+        # "查看密码强度" asks about the strength meter, not revealing a password.
+        if variant.endswith(("密码", "密碼")):
+            right = r"(?!强度|強度|策略|规则|規則|要求|长度|長度|管理)"
         pattern_str = f"{left}{re.escape(variant)}{right}"
         return pattern_str, f" {canonical} "
     return r"(?<!\w)" + re.escape(variant) + r"(?!\w)", canonical
@@ -946,6 +976,7 @@ def _domain_keywords():
         "style": ["style", "design", "ui", "minimalism", "glassmorphism", "neumorphism", "brutalism", "dark mode", "flat", "aurora", "css", "implementation", "variable", "checklist", "tailwind"],
         "ux": ["ux", "usability", "accessibility", "wcag", "touch", "scroll", "animation",
                "keyboard", "navigation", "mobile", "loading buttons", "progress indicators",
+               "password visibility", "success feedback", "submit feedback", "double submission",
                "error recovery", "undo reversible actions", "dragging movements", "autocomplete", "no results"],
         "typography": ["font pairing", "typography pairing", "heading font", "body font"],
         "google-fonts": ["google font", "font family", "font weight", "font style", "variable font", "noto", "font for", "find font", "font subset", "font language", "monospace font", "serif font", "sans serif font", "display font", "handwriting font", "font", "typography", "serif", "sans"],

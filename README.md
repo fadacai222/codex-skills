@@ -89,16 +89,27 @@ $ui-ux-engineer 只做评审。订单表里我选中了 3 条记录，筛选后�
 
 ## 中文交互检索
 
-想看一个能点的上传示例，可以直接发给 Codex。
+用日常说法描述想改善的操作，就能在本地找交互示例。试试把这段话发给 Codex。
 
 ```text
-$ui-ux-engineer 在 Lucian 里找“上传失败重试”，只取最合适的一条。
+$ui-ux-engineer 在 Lucian 里查“文件没传上去，能再试一次吗”，只取最合适的一条。
 把它导出为本地 HTML 预览，告诉我怎么触发失败、只重试失败的文件。
 ```
 
 首条是 **#075 上传进度面板**。打开预览，点“上传文件”，等视频文件失败后点“重试”，再折叠、展开面板查看结果。预览模拟上传，接入项目时进度和成功状态取自真实请求。
 
-UI/UX 工程师沿用项目的组件和主题，只在需要时选用对应工具。
+| 你可以这样搜 | Lucian 首条参考 | 可以借用的细节 |
+| --- | --- | --- |
+| 复制成功提示、拷贝完成提示 | #008 复制转对勾按钮 | 对勾和“已复制”气泡 |
+| 密码显示隐藏、点击小眼睛显示密码 | #036 密码强度计 | 眼睛图标切换明文与遮蔽 |
+| 聊天输入框自动扩高、聊天框打字多了自动变高 | #452 AI 提示词输入框 | 输入时逐行增高 |
+| 按钮加载状态、发布按钮点完转圈，成功打勾 | #438 发布进度按钮 | 加载、完成与恢复 |
+
+遇到“下拉框里一次选好几个”，图库会分别给出多选和下拉的参考。实际开发仍要选用支持多选的控件。
+
+### 四个设计工具怎么配合
+
+已有实现能满足要求时直接复用。缺什么查什么，确认过的设计决定在后续步骤继续沿用。
 
 | 你需要什么 | 用哪个工具 |
 | --- | --- |
@@ -107,14 +118,15 @@ UI/UX 工程师沿用项目的组件和主题，只在需要时选用对应工�
 | 查错误恢复、键盘焦点、配色或字体依据 | [UI UX Pro Max](skills/ui-ux-engineer/references/specialties.md#本地检索) 按领域查规范 |
 | 改善页面层级、布局和视觉细节 | [Impeccable](skills/ui-ux-engineer/impeccable/guide.md) 按目标选一项工作流 |
 
-例如已有上传列表，只缺重试反馈，就参考 #075。需要判断错误后该提供哪些操作，再查错误恢复规范。搜索“聊天输入框”会优先返回 #452。搜“多选下拉”时，图库只提供多选和下拉的分项参考，实际实现沿用项目支持多选的控件。
+例如，给现有的 Ant Design 复制按钮加反馈时，可以借用 #008 的对勾动效。**等剪贴板写入成功再显示对勾**，失败时提示重试。保留原按钮、品牌配色和键盘焦点。需要核对反馈规范时，用同一句“复制成功提示”查 UI UX Pro Max，就能找到 `Success Feedback`。
 
 <details>
 <summary>用 Python 3 在仓库根目录离线检索和预览</summary>
 
 ```shell
-python -B -X utf8 skills/ui-ux-engineer/lucian/lookup.py "上传失败重试" -n 1
+python -B -X utf8 skills/ui-ux-engineer/lucian/lookup.py "文件没传上去，能再试一次吗" -n 1
 python -B -X utf8 skills/ui-ux-engineer/lucian/lookup.py 75 --preview upload-075.html
+python -B -X utf8 skills/ui-ux-engineer/ui-ux-pro-max/scripts/search.py "复制成功提示" -n 1
 ```
 
 省略 `-n 1` 可比较最多三条摘要。预览会新建文件，已有同名文件时请换个文件名。只看交互逻辑时，把 `--preview upload-075.html` 换成 `--part js`。
@@ -134,6 +146,8 @@ python -B -X utf8 skills/ui-ux-engineer/lucian/lookup.py 75 --preview upload-075
 | 仅当前项目 | 项目根目录下的 `.agents/skills/` |
 
 更新时先找到原安装目录。若用过安装器，也检查 `$CODEX_HOME/skills` 或 `~/.codex/skills`。把旧版移到技能目录之外备份，保留自己的修改，再把新版放回原路径。要恢复时换回备份即可。卸载只需移走对应技能文件夹。
+
+只更新中文交互检索和设计工具分工时，替换完整的 `ui-ux-engineer` 目录即可，其他技能和岗位配置可以保留。
 
 从仅有开发团队、UI/UX 和 QA 的版本升级时，更新 `software-development-team` 和 `ui-ux-engineer`，补装 `product-manager`、`software-architect`、`code-review-engineer` 和 `devops-engineer`。使用独立岗位的用户也要同步对应的 TOML 文件，保留自己修改过的设置。
 

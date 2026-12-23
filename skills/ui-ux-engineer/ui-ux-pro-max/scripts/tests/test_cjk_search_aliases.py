@@ -50,6 +50,22 @@ class TestChineseInteractionSearchAliases(unittest.TestCase):
             "上传进度": "Progress Indicators",
             "下载进度条": "Progress Indicators",
             "按钮加载状态": "Loading Buttons",
+            "按钮加载中": "Loading Buttons",
+            "防止重复点击": "Loading Buttons",
+            "表单防止重复提交": "Loading Buttons",
+            "按钮提交中": "Loading Buttons",
+            "表单正在提交": "Submit Feedback",
+            "提交中": "Submit Feedback",
+            "复制成功提示": "Success Feedback",
+            "链接已复制": "Success Feedback",
+            "複製成功後提示": "Success Feedback",
+            "保存成功的提示": "Success Feedback",
+            "密码显示隐藏": "Password Visibility",
+            "查看密码": "Password Visibility",
+            "点击小眼睛显示密码": "Password Visibility",
+            "切換密碼顯示": "Password Visibility",
+            "上传失败后再试": "Error Recovery",
+            "网络出错重新尝试": "Error Recovery",
             "拖拽上传": "Dragging Movements",
             "操作撤销": "Undo for Reversible Actions",
             "自动补全": "Autocomplete",
@@ -59,6 +75,11 @@ class TestChineseInteractionSearchAliases(unittest.TestCase):
             with self.subTest(query=query):
                 self.assertEqual(detect_domain(query), "ux")
                 self.assertEqual(search(query, max_results=1)["results"][0]["Issue"], issue)
+
+    def test_other_password_tasks_and_gallery_only_queries_do_not_match(self):
+        for query in ("查看密码强度", "查看密码策略", "显示密码要求", "重置密码", "聊天输入框自动扩高"):
+            with self.subTest(query=query):
+                self.assertEqual(search(query, domain="ux", max_results=1)["results"], [])
 
     def test_focus_queries_route_to_ux(self):
         for query in ("键盘焦点", "弹窗关闭后恢复焦点"):
