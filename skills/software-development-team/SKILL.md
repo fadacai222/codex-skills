@@ -1,6 +1,6 @@
 ---
 name: software-development-team
-description: "大型软件开发团队。用于软件立项、版本规划、二次开发、缺陷修复、性能优化、审查验收、打包部署与维护。小改动直接处理，复杂任务按需协调产品、架构、UI/UX、代码审查、QA 和 DevOps。也可按用户要求迭代本团队技能。"
+description: "大型软件开发团队。用于软件立项、版本规划、二次开发、缺陷修复、性能优化、审查验收、打包部署、GitHub 仓库更新与维护。小改动直接处理，复杂任务按需协调产品、架构、UI/UX、代码审查、QA 和 DevOps。也可按用户要求迭代本团队技能。"
 ---
 
 # 大型软件开发团队
@@ -22,7 +22,8 @@ description: "大型软件开发团队。用于软件立项、版本规划、二
 - 业务变更、缺陷回归、补自动化测试、核实测试报告或发布前业务验收，由测试负责人使用 [$qa-engineer](../qa-engineer/SKILL.md)。按[测试交接](references/testing.md#分工)分工和复用证据。小改动由当前负责人同例复测。
 - 设计、实现、调整或验收界面由负责人首次使用 [$ui-ux-engineer](../ui-ux-engineer/SKILL.md)。协作或补验按[界面交接](references/ui-ux.md)复用结果。跨端或多品牌先定[范围](references/cross-platform.md)，按目标选 [Windows](references/desktop.md)、[macOS](references/macos.md)、[移动端](references/mobile.md)。
 - 中大型改动、高风险或正式审查看[代码审查](references/code-review.md)。由独立审查者或正式评审负责人使用 [$code-review-engineer](../code-review-engineer/SKILL.md)。大型构建、依赖、模拟器和开发目录迁移清理看[磁盘管理](references/build-storage.md)。
-- 建项目或整理文档看[目录约定](references/project-layout.md)。初始化、流水线、合并或发布准备看 [CI/CD](references/ci-cd.md)。README、GitHub 展示及发布配图看[实图](references/readme.md)，普通推送只查相关变化。
+- 建项目或整理文档看[目录约定](references/project-layout.md)。初始化、流水线、合并或发布准备看 [CI/CD](references/ci-cd.md)。编写 README 或准备发布配图看[展示与实图](references/readme.md)。
+- 每次更新 GitHub 仓库都要[同步检查 README 和 About 简介](references/readme.md#仓库首页同步)，包括普通推送、合并和发布。即使 README 没改，也要核对两处与项目实际情况是否一致。
 - 改版本、发布说明、打包或更新清单核对[版本](references/versioning.md)。核对 npm 版本或 ZIP 内文件，项目命令未覆盖时用[只读脚本](references/versioning.md#npm-与-electron)。
 - 本地测试包看[打包](references/deploy.md#打包)，正式包加读[发布验收](references/deploy.md#发布验收)，更新包加读[一键生成更新包](references/deploy.md#一键生成更新包)。
 - 流水线设计、多端发版、部署或恢复由负责人使用 [$devops-engineer](../devops-engineer/SKILL.md)。部署、实际升级、回滚或业务数据迁移前完整读[部署与数据保护](references/deploy.md)。正式上线、实际部署及恢复前看[上线与恢复](references/operations.md#上线与恢复)。反馈、监控、故障看[运维](references/operations.md)，停服、撤销旧接口或停止版本支持看[下线与退役](references/operations.md#下线与退役)。
