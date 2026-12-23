@@ -21,4 +21,4 @@ $check = Join-Path $HOME '.codex\skills\software-development-team\scripts\check_
 python -X utf8 $check package.json --lock package-lock.json --zip dist/app.zip app/package.json --require app/main.js
 ```
 
-`--lock` 比对顶层版本，若有 `packages` 则同时检查 `packages[""].version`。已解包用 `--unpacked dist/resources/app/package.json`。`--require` 可重复，按 ZIP 完整路径查文件条目。脚本精确比对非空版本字符串。格式、ASAR、安装和运行由项目验收。
+`--lock` 比对顶层版本，若有 `packages` 则同时检查 `packages[""].version`。已解包用 `--unpacked dist/resources/app/package.json`。`--require` 可重复，按 ZIP 完整路径查文件条目。可选检查不适用时省略对应参数，传入空值会报错。脚本精确比对非空版本字符串。格式、ASAR、安装和运行由项目验收。

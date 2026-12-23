@@ -18,6 +18,12 @@ except ImportError as exc:
     sys.exit(f"缺少依赖 {exc.name}，请在工具环境安装 markdown-it-py 和 Pillow。")
 
 
+def nonblank(value):
+    if not value.strip():
+        raise argparse.ArgumentTypeError("不能为空或仅含空白字符")
+    return value
+
+
 class GitFiles:
     """Read one Git source, preserving repository path casing."""
 
@@ -177,14 +183,14 @@ def check(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--repo", default=".", help="本地 Git 仓库")
-    parser.add_argument("--readme", help="指定仓库根相对路径，默认按首页优先级选择")
+    parser.add_argument("--repo", type=nonblank, default=".", help="本地 Git 仓库")
+    parser.add_argument("--readme", type=nonblank, help="指定仓库根相对路径，默认按首页优先级选择")
     source = parser.add_mutually_exclusive_group()
-    source.add_argument("--ref", help="本地提交或标签，默认 HEAD")
+    source.add_argument("--ref", type=nonblank, help="本地提交或标签，默认 HEAD")
     source.add_argument("--index", action="store_true", help="仅查暂存区")
     source.add_argument("--worktree", action="store_true", help="预验收工作区，包括未被忽略的新文件")
     ui = parser.add_mutually_exclusive_group(required=True)
-    ui.add_argument("--shot", action="append", help="必需截图的仓库根相对路径，可重复")
+    ui.add_argument("--shot", type=nonblank, action="append", help="必需截图的仓库根相对路径，可重复")
     ui.add_argument("--no-ui", action="store_true", help="项目没有图形界面")
     try:
         check(parser.parse_args())

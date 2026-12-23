@@ -2,16 +2,24 @@
 
 import argparse
 import json
+import lzma
 from pathlib import Path
 import sys
 from zipfile import BadZipFile, ZipFile
+import zlib
+
+
+def nonblank(value):
+    if not value.strip():
+        raise argparse.ArgumentTypeError("不能为空或仅含空白字符")
+    return value
 
 
 def manifest(path, archive=None):
     try:
         data = archive.read(path) if archive else Path(path).read_bytes()
         return json.loads(data)
-    except (OSError, ValueError, KeyError, BadZipFile, RuntimeError) as exc:
+    except (OSError, ValueError, KeyError, BadZipFile, RuntimeError, zlib.error, lzma.LZMAError) as exc:
         raise ValueError(f"{path} 无法读取清单，{exc}") from exc
 
 
@@ -53,11 +61,13 @@ def check(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("source", help="源 package.json")
-    parser.add_argument("--lock", help="npm 锁文件")
-    parser.add_argument("--unpacked", help="候选产物解包后的 package.json")
-    parser.add_argument("--zip", nargs=2, metavar=("ZIP", "MEMBER"), help="ZIP 文件和包内 package.json 路径")
-    parser.add_argument("--require", action="append", default=[], help="ZIP 内必需的文件路径，可重复")
+    parser.add_argument("source", type=nonblank, help="源 package.json")
+    parser.add_argument("--lock", type=nonblank, help="npm 锁文件")
+    parser.add_argument("--unpacked", type=nonblank, help="候选产物解包后的 package.json")
+    parser.add_argument("--zip", type=nonblank, nargs=2, metavar=("ZIP", "MEMBER"),
+                        help="ZIP 文件和包内 package.json 路径")
+    parser.add_argument("--require", type=nonblank, action="append", default=[],
+                        help="ZIP 内必需的文件路径，可重复")
     args = parser.parse_args()
     if args.require and not args.zip:
         parser.error("--require 需要 --zip")

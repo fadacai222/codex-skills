@@ -1,12 +1,12 @@
 # Codex 中文开发技能包
 
-在 Codex 里用 `$software-development-team` 描述你想完成的事。简单修改由当前负责人直接处理，跨模块任务按需分给产品、架构、UI/UX、代码审查、QA 和运维专家。你也可以单独请一位专家评审方案或检查代码。
+在 Codex 里用 `$software-development-team` 描述你想完成的事。简单修改由当前负责人直接处理，复杂任务按需分工。需求和接口已经明确时，可以直接用 `$software-engineer` 实现功能、修复缺陷并验证结果。
 
 [下载 ZIP](https://github.com/fadacai222/codex-skills/archive/refs/heads/main.zip) · [安装](#安装) · [试一次](#试一次) · [选择技能](#选哪个技能) · [配置 Agent](#配置-agent) · [中文交互检索](#中文交互检索) · [手动安装与更新](#手动安装与更新)
 
 ## 安装
 
-仓库包含 **9 个技能和 6 份可选的 Agent 配置**。开发团队和六位专家可以一起使用。另有两个工具分别用于创建专家和编写 README。
+仓库包含 **10 个技能和 7 份可选的 Agent 配置**。团队可协调产品、架构、开发、UI/UX、代码审查、QA 和运维七个岗位。另有两个技能用于创建专家和编写 README。
 
 首次安装时把下面这段话发给 Codex。它只安装技能。需要按岗位独立委派时，再[配置 Agent](#配置-agent)。如果已有旧版，请先看[更新步骤](#手动安装与更新)，同名目录会被跳过。
 
@@ -16,6 +16,7 @@ $skill-installer 请从 GitHub 仓库 fadacai222/codex-skills 的 main 分支安
 skills/software-development-team
 skills/product-manager
 skills/software-architect
+skills/software-engineer
 skills/ui-ux-engineer
 skills/code-review-engineer
 skills/qa-engineer
@@ -56,6 +57,7 @@ $ui-ux-engineer 只做评审。订单表里我选中了 3 条记录，筛选后�
 | 修复问题、开发功能、测试打包 | [大型软件开发团队](skills/software-development-team/SKILL.md) | `$software-development-team 修复设置重启后丢失的问题，用同一个场景复测。` |
 | 梳理需求、确定本版范围 | [产品经理](skills/product-manager/SKILL.md) | `$product-manager 把上次使用的设备改成按账号记忆，梳理旧设置的归属和验收场景。` |
 | 技术选型、跨端契约与兼容升级 | [软件架构师](skills/software-architect/SKILL.md) | `$software-architect 客户端和后台进程不能同时升级，怎样切换到按账号存储？` |
+| 实现功能或修复共享逻辑 | [高级软件开发工程师](skills/software-engineer/SKILL.md) | `$software-engineer 修复切换账号后旧请求覆盖当前选择的问题，验证切回原账号时选择仍正确。` |
 | 评审交互、实现页面、调整布局 | [UI/UX 工程师](skills/ui-ux-engineer/SKILL.md) | `$ui-ux-engineer 修复窄窗口里被挤掉的操作列，保留现有主题。` |
 | 独立审查候选变更 | [代码审查工程师](skills/code-review-engineer/SKILL.md) | `$code-review-engineer 只读检查当前差异，切换账号后会不会连上另一个账号的设备？` |
 | 复现缺陷、回归测试、验收候选版本 | [QA 测试与验收专家](skills/qa-engineer/SKILL.md) | `$qa-engineer 验收快捷回复。修改后重开，检查填入的正文、已有草稿和发送次数。` |
@@ -73,6 +75,7 @@ $ui-ux-engineer 只做评审。订单表里我选中了 3 条记录，筛选后�
 | --- | --- | --- |
 | 产品经理 | `$product-manager` | [product_manager.toml](agents/product_manager.toml) |
 | 软件架构师 | `$software-architect` | [software_architect.toml](agents/software_architect.toml) |
+| 高级软件开发工程师 | `$software-engineer` | [software_engineer.toml](agents/software_engineer.toml) |
 | UI/UX 工程师 | `$ui-ux-engineer` | [ui_ux_engineer.toml](agents/ui_ux_engineer.toml) |
 | 代码审查工程师 | `$code-review-engineer` | [code_review_engineer.toml](agents/code_review_engineer.toml) |
 | QA 测试与验收专家 | `$qa-engineer` | [qa_engineer.toml](agents/qa_engineer.toml) |
@@ -149,7 +152,9 @@ python -B -X utf8 skills/ui-ux-engineer/ui-ux-pro-max/scripts/search.py "复制�
 
 只更新中文交互检索和设计工具分工时，替换完整的 `ui-ux-engineer` 目录即可，其他技能和岗位配置可以保留。
 
-从仅有开发团队、UI/UX 和 QA 的版本升级时，更新 `software-development-team` 和 `ui-ux-engineer`，补装 `product-manager`、`software-architect`、`code-review-engineer` 和 `devops-engineer`。使用独立岗位的用户也要同步对应的 TOML 文件，保留自己修改过的设置。
+从六位专家的版本升级时，更新 `software-development-team` 和 `devops-engineer`，补装 `software-engineer`。需要独立委派开发时再复制 `software_engineer.toml`。
+
+从仅有开发团队、UI/UX 和 QA 的版本升级时，更新原有技能，在[安装清单](#安装)中选择缺少的专家。使用独立岗位的用户也要同步对应的 TOML 文件，保留自己修改过的设置。
 
 ## 什么时候需要额外工具
 

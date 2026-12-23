@@ -1,0 +1,4 @@
+interface:
+  display_name: "高级软件开发工程师"
+  short_description: "沿实际调用链实现功能、修复跨模块缺陷并验证原场景和相邻行为"
+  default_prompt: "使用 $software-engineer 在约定范围内实现改动，沿现有入口验证，并交回代码位置与测试结果。"
