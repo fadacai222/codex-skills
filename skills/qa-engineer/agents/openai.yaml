@@ -1,7 +1,7 @@
 interface:
   display_name: "QA 测试与验收专家"
-  short_description: "复现缺陷、设计回归用例，核对真实操作、数据与测试报告，判断能否交付"
-  default_prompt: "使用 $qa-engineer 验收当前改动，按原场景复测，核对后续操作和实际数据，列出阻断问题与未验范围。"
+  short_description: "运行自动化回归，核对真机、测试报告和下一次使用的实际业务结果"
+  default_prompt: "使用 $qa-engineer 验收当前候选。复用已有证据，在授权环境补跑关键场景，核对版本、业务结果及下一次使用，列出阻断问题和未验范围。"
 
 policy:
   allow_implicit_invocation: true

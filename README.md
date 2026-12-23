@@ -2,7 +2,7 @@
 
 在 Codex 里用 `$software-development-team` 描述你想完成的事。简单修改由当前负责人直接处理，复杂任务按需分工。需求和接口已经明确时，可以直接用 `$software-engineer` 实现功能、修复缺陷并验证结果。
 
-[下载 ZIP](https://github.com/fadacai222/codex-skills/archive/refs/heads/main.zip) · [安装](#安装) · [试一次](#试一次) · [选择技能](#选哪个技能) · [配置 Agent](#配置-agent) · [中文交互检索](#中文交互检索) · [手动安装与更新](#手动安装与更新)
+[下载 ZIP](https://github.com/fadacai222/codex-skills/archive/refs/heads/main.zip) · [安装](#安装) · [试一次](#试一次) · [选择技能](#选哪个技能) · [配置 Agent](#配置-agent) · [自动化与真机验收](#自动化与真机验收) · [中文交互检索](#中文交互检索) · [手动安装与更新](#手动安装与更新)
 
 ## 安装
 
@@ -65,7 +65,7 @@ $ui-ux-engineer 只做评审。订单表里我选中了 3 条记录，筛选后�
 | 创建长期使用的专家或岗位 | [专家构建师](skills/expert-builder/SKILL.md) | `$expert-builder 在当前项目创建一个发布审核专家，试用时只读，不发布。` |
 | 编写或审阅 GitHub 首页 | [项目说明文档](skills/crafting-effective-readmes/SKILL.md) | `$crafting-effective-readmes 对照项目入口，检查 README 的安装步骤能否让新用户跑通。` |
 
-团队沿用项目里的 `todolist/`、TODO、Issue 和交接记录。UI/UX 核对操作与反馈，QA 核对业务结果和下一次使用，复用同一版本、同一环境的有效证据。已有 Playwright Test JSON 报告时，可用 [Python 3 汇总脚本](skills/qa-engineer/references/evidence.md#playwright-test-json)区分普通通过、预期内失败、跳过和重试结果。
+团队沿用项目里的 `todolist/`、TODO、Issue 和交接记录。开发交回自测入口和证据，UI/UX 核对操作与反馈，QA 核对业务数据和下一次使用。同一版本、设备和操作下可以共享证据。要求独立验收时由未参与实现的人实测。
 
 ## 配置 Agent
 
@@ -89,6 +89,30 @@ $ui-ux-engineer 只做评审。订单表里我选中了 3 条记录，筛选后�
 ```
 
 团队按[岗位分工](skills/software-development-team/references/multi-agent.md#岗位分工)交接结果。需要改进团队本身时，可以让 `$software-development-team` 根据一次实际任务[更新并试用相关规则](skills/software-development-team/references/project-management.md#技能迭代)。
+
+## 自动化与真机验收
+
+在项目里把要验证的结果交给 QA，已有报告或测试入口可以一并给出。
+
+```text
+$qa-engineer 验收快捷回复。把账号 A 的正文改为“明天见”，完全退出再启动，
+确认插入的是新正文，B 的草稿没变，发送次数为零。只用测试账号。
+先复用本版自测证据，再补跑关键用例。桌面安装版和 Android 真机分别交结论。
+```
+
+如果只有浏览器刷新测试通过，QA 会保留这条结果，单列还缺的进程重启和真机证据。连接了多台手机时先按设备号选定，核对包名、版本名和构建号后再操作。
+
+| 已有条件 | 入口 |
+| --- | --- |
+| 有 Playwright 用例 | [定向执行](skills/qa-engineer/references/automation.md#定向运行-playwright)支持文件、行号和浏览器项目，每次保留独立报告和日志 |
+| 已有 JSON 报告 | [只读汇总](skills/qa-engineer/references/evidence.md#playwright-test-json)默认展示最多 10 条需复核记录，优先显示错误和失败，保留各项目计数 |
+| 需要实机确认 | [设备实测](skills/qa-engineer/references/devices.md)涵盖 Android 目标核对与设备测试、iOS 真机用例及桌面进程重启 |
+
+在仓库根目录运行下列命令可查看 ADB 目标。它只读设备信息，不安装应用。未检测到设备时会提示“未发现 ADB 目标”并返回非零状态。
+
+```shell
+python -B -X utf8 skills/qa-engineer/scripts/android_target.py
+```
 
 ## 中文交互检索
 
@@ -150,6 +174,8 @@ python -B -X utf8 skills/ui-ux-engineer/ui-ux-pro-max/scripts/search.py "复制�
 
 更新时先找到原安装目录。若用过安装器，也检查 `$CODEX_HOME/skills` 或 `~/.codex/skills`。把旧版移到技能目录之外备份，保留自己的修改，再把新版放回原路径。要恢复时换回备份即可。卸载只需移走对应技能文件夹。
 
+更新自动化和真机验收时，替换 `qa-engineer` 目录。使用开发团队时同步 `software-development-team`，已配置独立 QA 岗位的用户一并更新 `qa_engineer.toml`。
+
 只更新中文交互检索和设计工具分工时，替换完整的 `ui-ux-engineer` 目录即可，其他技能和岗位配置可以保留。
 
 从六位专家的版本升级时，更新 `software-development-team` 和 `devops-engineer`，补装 `software-engineer`。需要独立委派开发时再复制 `software_engineer.toml`。
@@ -160,6 +186,7 @@ python -B -X utf8 skills/ui-ux-engineer/ui-ux-pro-max/scripts/search.py "复制�
 
 - 阅读规则、查看模板和写文档无需安装前端依赖。Lucian 检索和导出只用 Python 3 标准库。
 - 本地设计检索和 npm 包版本核对使用 Python 3。README 图片检查另需 Git、Python 3.10+、`markdown-it-py` 和 `Pillow`。
+- QA 脚本使用 Python 3 标准库。定向执行另需项目已有的 Node.js、Playwright Test 和对应浏览器。Android 核对需 ADB，iOS 真机自动化需已配对的 Mac 和 Xcode 或相应的设备 CI。
 - Impeccable 首次运行可能需要联网下载对应平台的引擎。Figma、Mobbin 等外部工具仅在相关任务中使用，需单独连接。
 - 需要独立智能体时，实际分工取决于当前会话支持的角色和权限。
 
