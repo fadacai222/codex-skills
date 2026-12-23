@@ -42,6 +42,24 @@ class TestChineseInteractionSearchAliases(unittest.TestCase):
                 result = search(query, domain="ux", max_results=1)
                 self.assertEqual([row["Issue"] for row in result["results"]], [issue])
 
+    def test_feedback_and_interaction_routing(self):
+        cases = {
+            "上传失败重试": "Error Recovery",
+            "文件上传失败后重试": "Error Recovery",
+            "上傳失敗重試": "Error Recovery",
+            "上传进度": "Progress Indicators",
+            "下载进度条": "Progress Indicators",
+            "按钮加载状态": "Loading Buttons",
+            "拖拽上传": "Dragging Movements",
+            "操作撤销": "Undo for Reversible Actions",
+            "自动补全": "Autocomplete",
+            "搜索无结果": "No Results",
+        }
+        for query, issue in cases.items():
+            with self.subTest(query=query):
+                self.assertEqual(detect_domain(query), "ux")
+                self.assertEqual(search(query, max_results=1)["results"][0]["Issue"], issue)
+
     def test_focus_queries_route_to_ux(self):
         for query in ("键盘焦点", "弹窗关闭后恢复焦点"):
             with self.subTest(query=query):

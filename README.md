@@ -2,11 +2,11 @@
 
 从排查一个按钮为什么没反应，到交付可安装的软件，这四个技能分别负责开发、界面、专家构建和 README 写作。可以整套安装，也可以只选需要的部分。
 
-[下载 ZIP](https://github.com/fadacai222/codex-skills/archive/refs/heads/main.zip) · [安装](#安装) · [试一次](#试一次) · [手动安装与更新](#手动安装与更新)
+[下载 ZIP](https://github.com/fadacai222/codex-skills/archive/refs/heads/main.zip) · [安装](#安装) · [试一次](#试一次) · [中文交互检索](#中文交互检索) · [手动安装与更新](#手动安装与更新)
 
 ## 安装
 
-把这段话复制到 **Codex 对话框**，发送即可。已有同名技能会保留。
+首次安装时把这段话复制到 **Codex 对话框**，发送即可。这段指令会保留同名目录。已装旧版的用户可以[单独更新 UI/UX 工程师](#手动安装与更新)。
 
 ```text
 $skill-installer 请从 GitHub 仓库 fadacai222/codex-skills 的 main 分支安装下面四个技能。
@@ -42,6 +42,40 @@ $ui-ux-engineer 只做评审。订单表里我选中了 3 条记录，筛选后�
 
 **开发团队和 UI/UX 工程师建议成对安装。** 两者互相引用，开发任务遇到界面问题时会复用已有设计和测试结果。团队沿用项目里的 `todolist/`、TODO、Issue 和交接记录，缺少归档位置时再参考[项目目录约定](skills/software-development-team/references/project-layout.md)。专家构建师和 README 技能可各自安装。
 
+## 中文交互检索
+
+想看一个能点的上传示例，可以直接发给 Codex。
+
+```text
+$ui-ux-engineer 在 Lucian 里找“上传失败重试”，只取最合适的一条。
+把它导出为本地 HTML 预览，告诉我怎么触发失败、只重试失败的文件。
+```
+
+首条是 **#075 上传进度面板**。打开预览，点“上传文件”，等视频文件失败后点“重试”，再折叠、展开面板查看结果。预览模拟上传，接入项目时进度和成功状态取自真实请求。
+
+UI/UX 工程师沿用项目的组件和主题，只在需要时选用对应工具。
+
+| 你需要什么 | 用哪个工具 |
+| --- | --- |
+| 新建管理后台，搭表格和表单 | [Ant Design](skills/ui-ux-engineer/ant-design/guide.md) 提供 32 个模板，先选一个最接近的 |
+| 看一次具体操作怎么反馈 | [Lucian](skills/ui-ux-engineer/references/specialties.md#lucian-交互组件) 离线检索 480 个组件，选定编号再读源码 |
+| 查错误恢复、键盘焦点、配色或字体依据 | [UI UX Pro Max](skills/ui-ux-engineer/references/specialties.md#本地检索) 按领域查规范 |
+| 改善页面层级、布局和视觉细节 | [Impeccable](skills/ui-ux-engineer/impeccable/guide.md) 按目标选一项工作流 |
+
+例如已有上传列表，只缺重试反馈，就参考 #075。需要判断错误后该提供哪些操作，再查错误恢复规范。搜索“聊天输入框”会优先返回 #452。搜“多选下拉”时，图库只提供多选和下拉的分项参考，实际实现沿用项目支持多选的控件。
+
+<details>
+<summary>用 Python 3 在仓库根目录离线检索和预览</summary>
+
+```shell
+python -B -X utf8 skills/ui-ux-engineer/lucian/lookup.py "上传失败重试" -n 1
+python -B -X utf8 skills/ui-ux-engineer/lucian/lookup.py 75 --preview upload-075.html
+```
+
+省略 `-n 1` 可比较最多三条摘要。预览会新建文件，已有同名文件时请换个文件名。只看交互逻辑时，把 `--preview upload-075.html` 换成 `--part js`。
+
+</details>
+
 ## 手动安装与更新
 
 1. [下载并解压 ZIP](https://github.com/fadacai222/codex-skills/archive/refs/heads/main.zip)，打开其中的 `skills` 目录。
@@ -58,7 +92,7 @@ $ui-ux-engineer 只做评审。订单表里我选中了 3 条记录，筛选后�
 
 ## 什么时候需要额外工具
 
-- 阅读规则、使用示例和写文档无需安装前端依赖。UI 工程师内置 32 个 Ant Design 页面和组件模板，已有项目优先沿用自己的组件库。
+- 阅读规则、查看模板和写文档无需安装前端依赖。Lucian 检索和导出只用 Python 3 标准库。
 - 本地设计检索和 npm 包版本核对使用 Python 3。README 图片检查另需 Git、Python 3.10+、`markdown-it-py` 和 `Pillow`。
 - Impeccable 首次运行可能需要联网下载对应平台的引擎。Figma、Mobbin 等外部工具仅在相关任务中使用，需单独连接。
 - 需要独立智能体时，实际分工取决于当前会话支持的角色和权限。
