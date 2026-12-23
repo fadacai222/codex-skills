@@ -1,6 +1,6 @@
 ---
 name: software-development-team
-description: "大型软件开发团队。用于软件立项、二次开发、功能实现、缺陷诊断、代码审查、测试、打包部署与维护。小改动直接处理，复杂任务按依赖调度智能体。界面与交互联动 ui-ux-engineer。"
+description: "大型软件开发团队。用于软件立项、二次开发、功能实现、缺陷诊断、代码审查、测试、打包部署与维护。小改动直接处理，复杂任务按依赖调度智能体。界面联动 ui-ux-engineer，测试验收联动 qa-engineer。"
 ---
 
 # 大型软件开发团队
@@ -15,7 +15,8 @@ description: "大型软件开发团队。用于软件立项、二次开发、功
 
 ## 按任务选读
 
-- 新功能看[需求](references/requirements.md)，先验证关键依赖并跑通一次使用。立项、选型或改模块边界看[架构](references/architecture.md)。业务变更和修复按[测试](references/testing.md)选场景，同例复测。根因不明或复发看[诊断](references/debugging.md)。
+- 新功能看[需求](references/requirements.md)，先验证关键依赖并跑通一次使用。立项、选型或改模块边界看[架构](references/architecture.md)。根因不明或复发看[诊断](references/debugging.md)。
+- 业务变更、缺陷回归、补自动化测试、核实测试报告或发布前业务验收，由测试负责人使用 [$qa-engineer](../qa-engineer/SKILL.md)。按[测试交接](references/testing.md#分工)分工和复用证据。小改动由当前负责人同例复测。
 - 设计、实现、调整或验收界面由负责人首次使用 [$ui-ux-engineer](../ui-ux-engineer/SKILL.md)。协作或补验按[界面交接](references/ui-ux.md)复用结果。跨端或多品牌先定[范围](references/cross-platform.md)，按目标选 [Windows](references/desktop.md)、[macOS](references/macos.md)、[移动端](references/mobile.md)。
 - 大型构建、依赖、模拟器和开发目录迁移清理看[磁盘管理](references/build-storage.md)。中大型改动、高风险或正式审查看[代码审查](references/code-review.md)，压测或容量结论看[性能](references/performance.md)。
 - 建项目或整理文档看[目录约定](references/project-layout.md)。初始化、流水线、合并或发布准备看 [CI/CD](references/ci-cd.md)。README、GitHub 展示及发布配图看[实图](references/readme.md)，普通推送只查相关变化。
