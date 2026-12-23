@@ -26,4 +26,6 @@ description: "UI/UX工程师。评审、设计、实现和验收 Web、桌面与
 
 在目标环境走通主操作和一次易失败的后续动作。筛选或翻页后核对选中对象、数量和操作范围，跨页选择可清除。窄屏保留辨认字段和主操作。核对键盘焦点、顺序与关闭浮层后的落点。视觉对比固定视口、数据和主题。共享改动覆盖相关入口。
 
-按[界面交接](../software-development-team/references/ui-ux.md#分工)由一人负责，已委派就续做。交回改动、实测和缺口，区分静态、原型与实机。同版本同环境复用证据，整合后补验受影响路径。设计决定和进展回填原设计文档及 `todolist` 或任务页，缺少归档位置时按[目录约定](../software-development-team/references/project-layout.md)选用 `docs/design/`。
+团队协作时按[界面交接](../software-development-team/references/ui-ux.md#分工)由一人负责，已委派就续做。交回改动、实测和缺口，区分静态、原型与实机。同版本同环境复用证据，整合后补验受影响路径。
+
+只读评审直接交回结论。获准写入时，由负责人更新已有任务。简单局部调整无需建档。长期沿用的设计决定写入原设计文档，缺少归档位置时再按[目录约定](../software-development-team/references/project-layout.md)选用 `docs/design/`。

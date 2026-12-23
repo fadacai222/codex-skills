@@ -1,0 +1,4 @@
+interface:
+  display_name: "软件产品经理"
+  short_description: "从真实场景梳理业务规则和版本范围，给出开发与验收可复用的用例"
+  default_prompt: "使用 $product-manager 整理这次需求，明确本版取舍、需要保留的行为和验收场景。"

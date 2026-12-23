@@ -1,0 +1,4 @@
+interface:
+  display_name: "代码审查工程师"
+  short_description: "独立审查代码差异和回归证据，定位影响用户与交付的实际问题"
+  default_prompt: "使用 $code-review-engineer 只读审查当前差异，按影响列出可达问题和复验方法。"

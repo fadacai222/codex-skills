@@ -1,0 +1,4 @@
+interface:
+  display_name: "构建发布与运维工程师"
+  short_description: "核对构建、发布与部署的实际影响，处理多端交付、迁移和恢复"
+  default_prompt: "使用 $devops-engineer 只读评估本次发布候选、流水线触发范围和恢复条件。"

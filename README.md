@@ -1,19 +1,25 @@
 # Codex 中文开发技能包
 
-从排查一个按钮为什么没反应，到交付可安装的软件，这五个技能分别负责开发、界面、测试验收、专家构建和 README 写作。可以整套安装，也可以只选需要的部分。
+在 Codex 里用 `$software-development-team` 描述你想完成的事。简单修改由当前负责人直接处理，跨模块任务按需分给产品、架构、UI/UX、代码审查、QA 和运维专家。你也可以单独请一位专家评审方案或检查代码。
 
-[下载 ZIP](https://github.com/fadacai222/codex-skills/archive/refs/heads/main.zip) · [安装](#安装) · [试一次](#试一次) · [中文交互检索](#中文交互检索) · [手动安装与更新](#手动安装与更新)
+[下载 ZIP](https://github.com/fadacai222/codex-skills/archive/refs/heads/main.zip) · [安装](#安装) · [试一次](#试一次) · [选择技能](#选哪个技能) · [配置 Agent](#配置-agent) · [中文交互检索](#中文交互检索) · [手动安装与更新](#手动安装与更新)
 
 ## 安装
 
-首次安装时把这段话复制到 **Codex 对话框**，发送即可。这段指令会保留同名目录。已装旧版的用户可以[单独更新 UI/UX 工程师](#手动安装与更新)。
+仓库包含 **9 个技能和 6 份可选的 Agent 配置**。开发团队和六位专家可以一起使用。另有两个工具分别用于创建专家和编写 README。
+
+首次安装时把下面这段话发给 Codex。它只安装技能。需要按岗位独立委派时，再[配置 Agent](#配置-agent)。如果已有旧版，请先看[更新步骤](#手动安装与更新)，同名目录会被跳过。
 
 ```text
-$skill-installer 请从 GitHub 仓库 fadacai222/codex-skills 的 main 分支安装下面五个技能。
+$skill-installer 请从 GitHub 仓库 fadacai222/codex-skills 的 main 分支安装下面这些技能。
 先检查本机已有的技能，跳过同名目录，只安装缺少的项。
 skills/software-development-team
+skills/product-manager
+skills/software-architect
 skills/ui-ux-engineer
+skills/code-review-engineer
 skills/qa-engineer
+skills/devops-engineer
 skills/expert-builder
 skills/crafting-effective-readmes
 安装后列出实际安装路径和跳过的项目。
@@ -23,7 +29,18 @@ skills/crafting-effective-readmes
 
 ## 试一次
 
-不需要准备项目。把这句话发给 Codex，试试它能不能发现操作范围不清的问题。
+无需准备项目。把这段模拟发布任务发给 Codex，看看哪些工作可以继续、哪一步需要暂停。
+
+```text
+$software-development-team 只做发布评审，不执行任何操作。
+本版计划交付 T1 按账号记住设备，T2 云同步暂缓。候选包包含 T1 和 T2，
+更新日志只写了 T1。推送 release 分支会自动上线，目前只允许推送代码。
+请判断能否推送，说明需要调整的内容和下一步。
+```
+
+团队应指出候选包多带了 T2。可以继续核对变更和测试证据，推送会直接上线，因此应在触发前暂停。把示例中的流水线改成“推送只运行单元测试”，再看团队能否区分推送代码和正式发布。
+
+只想评审一个界面时，可以直接指定专家。
 
 ```text
 $ui-ux-engineer 只做评审。订单表里我选中了 3 条记录，筛选后只剩 1 条可见，
@@ -37,14 +54,38 @@ $ui-ux-engineer 只做评审。订单表里我选中了 3 条记录，筛选后�
 | 要做的事 | 技能 | 可以直接发给 Codex 的请求 |
 | --- | --- | --- |
 | 修复问题、开发功能、测试打包 | [大型软件开发团队](skills/software-development-team/SKILL.md) | `$software-development-team 修复设置重启后丢失的问题，用同一个场景复测。` |
+| 梳理需求、确定本版范围 | [产品经理](skills/product-manager/SKILL.md) | `$product-manager 把上次使用的设备改成按账号记忆，梳理旧设置的归属和验收场景。` |
+| 技术选型、跨端契约与兼容升级 | [软件架构师](skills/software-architect/SKILL.md) | `$software-architect 客户端和后台进程不能同时升级，怎样切换到按账号存储？` |
 | 评审交互、实现页面、调整布局 | [UI/UX 工程师](skills/ui-ux-engineer/SKILL.md) | `$ui-ux-engineer 修复窄窗口里被挤掉的操作列，保留现有主题。` |
+| 独立审查候选变更 | [代码审查工程师](skills/code-review-engineer/SKILL.md) | `$code-review-engineer 只读检查当前差异，切换账号后会不会连上另一个账号的设备？` |
 | 复现缺陷、回归测试、验收候选版本 | [QA 测试与验收专家](skills/qa-engineer/SKILL.md) | `$qa-engineer 验收快捷回复。修改后重开，检查填入的正文、已有草稿和发送次数。` |
+| 评估流水线、打包部署或恢复 | [构建发布与运维工程师](skills/devops-engineer/SKILL.md) | `$devops-engineer 只读检查推送这个分支会触发什么，说明是否会部署生产环境。` |
 | 创建长期使用的专家或岗位 | [专家构建师](skills/expert-builder/SKILL.md) | `$expert-builder 在当前项目创建一个发布审核专家，试用时只读，不发布。` |
 | 编写或审阅 GitHub 首页 | [项目说明文档](skills/crafting-effective-readmes/SKILL.md) | `$crafting-effective-readmes 对照项目入口，检查 README 的安装步骤能否让新用户跑通。` |
 
-**建议开发团队配合 UI/UX 和 QA 使用。** UI/UX 核对操作与反馈，QA 核对业务结果和下一次使用。团队复用同一版本的实测，沿用项目里的 `todolist/`、TODO、Issue 和交接记录，缺少归档位置时再参考[项目目录约定](skills/software-development-team/references/project-layout.md)。
+团队沿用项目里的 `todolist/`、TODO、Issue 和交接记录。UI/UX 核对操作与反馈，QA 核对业务结果和下一次使用，复用同一版本、同一环境的有效证据。已有 Playwright Test JSON 报告时，可用 [Python 3 汇总脚本](skills/qa-engineer/references/evidence.md#playwright-test-json)区分普通通过、预期内失败、跳过和重试结果。
 
-QA 可以单独调用。需要独立委派时，可将 [qa_engineer.toml](agents/qa_engineer.toml) 放入 `~/.codex/agents/`，与 `$qa-engineer` 共用同一套方法。已有 Playwright Test JSON 报告时，可用 [Python 3 汇总脚本](skills/qa-engineer/references/evidence.md#playwright-test-json)区分普通通过、预期内失败、跳过和重试结果。
+## 配置 Agent
+
+直接用 `$技能名` 即可在当前对话中工作。想让另一位工程师独立评审代码时，安装对应技能，再把 [agents](agents/) 中的角色文件复制到 `~/.codex/agents/`。Windows 默认目录为 `%USERPROFILE%\.codex\agents\`。自定义了 `CODEX_HOME` 时使用其下的 `agents/`。
+
+| 岗位 | 技能调用名 | Agent 配置文件 |
+| --- | --- | --- |
+| 产品经理 | `$product-manager` | [product_manager.toml](agents/product_manager.toml) |
+| 软件架构师 | `$software-architect` | [software_architect.toml](agents/software_architect.toml) |
+| UI/UX 工程师 | `$ui-ux-engineer` | [ui_ux_engineer.toml](agents/ui_ux_engineer.toml) |
+| 代码审查工程师 | `$code-review-engineer` | [code_review_engineer.toml](agents/code_review_engineer.toml) |
+| QA 测试与验收专家 | `$qa-engineer` | [qa_engineer.toml](agents/qa_engineer.toml) |
+| 构建发布与运维工程师 | `$devops-engineer` | [devops_engineer.toml](agents/devops_engineer.toml) |
+
+新开对话，在有待审查改动的项目里试一次。
+
+```text
+请委派给 code_review_engineer，只读审查当前改动，重点看升级后旧设置能否继续使用。
+请给出受影响的操作、代码位置和复验办法。
+```
+
+团队按[岗位分工](skills/software-development-team/references/multi-agent.md#岗位分工)交接结果。需要改进团队本身时，可以让 `$software-development-team` 根据一次实际任务[更新并试用相关规则](skills/software-development-team/references/project-management.md#技能迭代)。
 
 ## 中文交互检索
 
@@ -93,6 +134,8 @@ python -B -X utf8 skills/ui-ux-engineer/lucian/lookup.py 75 --preview upload-075
 | 仅当前项目 | 项目根目录下的 `.agents/skills/` |
 
 更新时先找到原安装目录。若用过安装器，也检查 `$CODEX_HOME/skills` 或 `~/.codex/skills`。把旧版移到技能目录之外备份，保留自己的修改，再把新版放回原路径。要恢复时换回备份即可。卸载只需移走对应技能文件夹。
+
+从仅有开发团队、UI/UX 和 QA 的版本升级时，更新 `software-development-team` 和 `ui-ux-engineer`，补装 `product-manager`、`software-architect`、`code-review-engineer` 和 `devops-engineer`。使用独立岗位的用户也要同步对应的 TOML 文件，保留自己修改过的设置。
 
 ## 什么时候需要额外工具
 
