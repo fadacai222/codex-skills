@@ -1,6 +1,7 @@
 """定向执行的判定只看本次报告和目标文件。"""
 from contextlib import redirect_stdout
 from io import StringIO
+import os
 from pathlib import Path
 from subprocess import CompletedProcess
 import sys
@@ -55,12 +56,17 @@ class TargetedRun(unittest.TestCase):
         old = self.root / "report.json"
         old.write_text("old report", encoding="utf8")
         args = SimpleNamespace(spec=self.spec, project="chrome", line=2, config=None)
+        keep = self.root / "keep"
+        keep.mkdir()
         with patch.object(runner, "local_cli", return_value="cli.js"), \
+             patch.dict(os.environ, CODEX_BUILD_KEEP=str(keep)), \
              patch("tempfile.tempdir", str(self.root)), \
              patch("subprocess.run", return_value=CompletedProcess([], 0)) as process, \
              redirect_stdout(StringIO()), self.assertRaisesRegex(ValueError, "未生成"):
             runner.run(args)
         target = Path(process.call_args.kwargs["env"]["PLAYWRIGHT_JSON_OUTPUT_FILE"])
+        self.assertEqual(target.parent.parent, keep)
+        self.assertTrue((target.parent / "run.log").is_file())
         self.assertNotEqual(target, old)
         self.assertEqual(old.read_text(encoding="utf8"), "old report")
 

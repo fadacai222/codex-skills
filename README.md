@@ -2,11 +2,11 @@
 
 在 Codex 里用 `$software-development-team` 描述你想完成的事。简单修改由当前负责人直接处理，复杂任务按需分工。需求和接口已经明确时，可以直接用 `$software-engineer` 实现功能、修复缺陷并验证结果。
 
-[下载 ZIP](https://github.com/fadacai222/codex-skills/archive/refs/heads/main.zip) · [安装](#安装) · [试一次](#试一次) · [选择技能](#选哪个技能) · [配置 Agent](#配置-agent) · [自动化与真机验收](#自动化与真机验收) · [中文交互检索](#中文交互检索) · [手动安装与更新](#手动安装与更新)
+[下载 ZIP](https://github.com/fadacai222/codex-skills/archive/refs/heads/main.zip) · [安装](#安装) · [试一次](#试一次) · [选择技能](#选哪个技能) · [配置 Agent](#配置-agent) · [构建清理](#构建清理) · [自动化与真机验收](#自动化与真机验收) · [中文交互检索](#中文交互检索) · [手动安装与更新](#手动安装与更新)
 
 ## 安装
 
-仓库包含 **10 个技能和 7 份可选的 Agent 配置**。团队可协调产品、架构、开发、UI/UX、代码审查、QA 和运维七个岗位。另有两个技能用于创建专家和编写 README。
+仓库包含 **11 个技能和 8 份可选的 Agent 配置**。团队可协调产品、架构、开发、UI/UX、代码审查、QA、运维和构建环境管理。另有两个技能用于创建专家和编写 README。
 
 首次安装时把下面这段话发给 Codex。它只安装技能。需要按岗位独立委派时，再[配置 Agent](#配置-agent)。如果已有旧版，请先看[更新步骤](#手动安装与更新)，同名目录会被跳过。
 
@@ -21,6 +21,7 @@ skills/ui-ux-engineer
 skills/code-review-engineer
 skills/qa-engineer
 skills/devops-engineer
+skills/build-storage-engineer
 skills/expert-builder
 skills/crafting-effective-readmes
 安装后列出实际安装路径和跳过的项目。
@@ -62,6 +63,7 @@ $ui-ux-engineer 只做评审。订单表里我选中了 3 条记录，筛选后�
 | 独立审查候选变更 | [代码审查工程师](skills/code-review-engineer/SKILL.md) | `$code-review-engineer 只读检查当前差异，切换账号后会不会连上另一个账号的设备？` |
 | 复现缺陷、回归测试、验收候选版本 | [QA 测试与验收专家](skills/qa-engineer/SKILL.md) | `$qa-engineer 验收快捷回复。修改后重开，检查填入的正文、已有草稿和发送次数。` |
 | 评估流水线、打包部署或恢复 | [构建发布与运维工程师](skills/devops-engineer/SKILL.md) | `$devops-engineer 只读检查推送这个分支会触发什么，说明是否会部署生产环境。` |
+| 预估空间、隔离构建、处理清理被拒 | [构建环境与磁盘管理工程师（铲屎官）](skills/build-storage-engineer/SKILL.md) | `$build-storage-engineer 只读盘点当前项目构建目录，列出最大的 5 项，指出哪些还要核实。` |
 | 创建长期使用的专家或岗位 | [专家构建师](skills/expert-builder/SKILL.md) | `$expert-builder 在当前项目创建一个发布审核专家，试用时只读，不发布。` |
 | 编写或审阅 GitHub 首页 | [项目说明文档](skills/crafting-effective-readmes/SKILL.md) | `$crafting-effective-readmes 对照项目入口，检查 README 的安装步骤能否让新用户跑通。` |
 
@@ -80,6 +82,7 @@ $ui-ux-engineer 只做评审。订单表里我选中了 3 条记录，筛选后�
 | 代码审查工程师 | `$code-review-engineer` | [code_review_engineer.toml](agents/code_review_engineer.toml) |
 | QA 测试与验收专家 | `$qa-engineer` | [qa_engineer.toml](agents/qa_engineer.toml) |
 | 构建发布与运维工程师 | `$devops-engineer` | [devops_engineer.toml](agents/devops_engineer.toml) |
+| 构建环境与磁盘管理工程师 | `$build-storage-engineer` | [build_storage_engineer.toml](agents/build_storage_engineer.toml) |
 
 新开对话，在有待审查改动的项目里试一次。
 
@@ -89,6 +92,34 @@ $ui-ux-engineer 只做评审。订单表里我选中了 3 条记录，筛选后�
 ```
 
 团队按[岗位分工](skills/software-development-team/references/multi-agent.md#岗位分工)交接结果。需要改进团队本身时，可以让 `$software-development-team` 根据一次实际任务[更新并试用相关规则](skills/software-development-team/references/project-management.md#技能迭代)。
+
+## 构建清理
+
+用团队做大型构建时，执行人可以在同一条命令里检查空间、建立独立临时目录并在结束后回收。常规收尾无需另开 Agent。
+
+```text
+$software-development-team 沿用项目命令打一个测试包。隔离本轮临时文件，
+保留安装包和失败日志，别动并行任务。如果清理受限，告诉我保留位置和预览方法。
+```
+
+在仓库根目录试一次。这个示例用 Python 写入一个临时文件，正常结束后会显示“已回收本轮临时区，移除 1 个文件”。
+
+```shell
+python -B -X utf8 skills/build-storage-engineer/scripts/run_build.py --root ./DemoBuild -- python -c "import tempfile,pathlib; pathlib.Path(tempfile.gettempdir(),'demo.tmp').write_text('sample')"
+```
+
+将 `--` 后面的部分换成项目的前台构建命令，Windows 上例如 `npm.cmd run build`。把 `--root` 指向**项目专用、不会被清空或打包的工作目录**。如果项目会清空 `build`，就选它旁边的目录，避免误删并行任务和保留的证据。
+
+预计新增 20 GiB 时，在 `--` 前加 `--peak-gib 20`，空间不足会在启动前提示。需要定位大文件时才运行 `python -B -X utf8 skills/build-storage-engineer/scripts/disk_usage.py ./DemoBuild --top 5`。
+
+| 场景 | 结果 |
+| --- | --- |
+| 同一项目并行构建 | 每次单独设置子进程的 `TEMP`、`TMP`、`TMPDIR` 和 `CODEX_BUILD_TMP`。只回收本轮临时区。项目原有的 `target`、`dist` 和共享缓存照旧 |
+| 要留包或报告 | 产物放在临时区外，或在 `CODEX_BUILD_KEEP` 下按任务分名保存。定向 Playwright 脚本在这里单独保留每次的报告、日志与附件 |
+| 构建失败或还要分析现场 | 普通失败仍按原退出码返回并回收临时文件。想保留现场，在 `--` 前加 `--defer`。中断、仍有子进程或无法判断时保留目录 |
+| 清理未获批准 | 不重复已执行的命令。若已有清单，用 `python -B -X utf8 skills/build-storage-engineer/scripts/cleanup.py "本次运行目录"` 预览。确认空闲且获授权后，原命令加 `--apply` 只回收这一轮 |
+
+自动回收仅覆盖经脚本启动的同步前台任务。它不安装定时服务，也不清扫历史目录。守护进程、审批受限和历史占用见[隔离与延期](skills/build-storage-engineer/references/cleanup.md)。
 
 ## 自动化与真机验收
 
@@ -174,6 +205,8 @@ python -B -X utf8 skills/ui-ux-engineer/ui-ux-pro-max/scripts/search.py "复制�
 
 更新时先找到原安装目录。若用过安装器，也检查 `$CODEX_HOME/skills` 或 `~/.codex/skills`。把旧版移到技能目录之外备份，保留自己的修改，再把新版放回原路径。要恢复时换回备份即可。卸载只需移走对应技能文件夹。
 
+从 10 个技能的版本升级时，补装 `build-storage-engineer`，同步更新 `software-development-team`、`software-engineer`、`devops-engineer` 和 `qa-engineer`。需要独立委派磁盘盘点时再复制 `build_storage_engineer.toml`。
+
 更新自动化和真机验收时，替换 `qa-engineer` 目录。使用开发团队时同步 `software-development-team`，已配置独立 QA 岗位的用户一并更新 `qa_engineer.toml`。
 
 只更新中文交互检索和设计工具分工时，替换完整的 `ui-ux-engineer` 目录即可，其他技能和岗位配置可以保留。
@@ -185,6 +218,7 @@ python -B -X utf8 skills/ui-ux-engineer/ui-ux-pro-max/scripts/search.py "复制�
 ## 什么时候需要额外工具
 
 - 阅读规则、查看模板和写文档无需安装前端依赖。Lucian 检索和导出只用 Python 3 标准库。
+- 构建隔离、空间盘点和临时文件回收使用 Python 3.9+ 标准库。
 - 本地设计检索和 npm 包版本核对使用 Python 3。README 图片检查另需 Git、Python 3.10+、`markdown-it-py` 和 `Pillow`。
 - QA 脚本使用 Python 3 标准库。定向执行另需项目已有的 Node.js、Playwright Test 和对应浏览器。Android 核对需 ADB，iOS 真机自动化需已配对的 Mac 和 Xcode 或相应的设备 CI。
 - Impeccable 首次运行可能需要联网下载对应平台的引擎。Figma、Mobbin 等外部工具仅在相关任务中使用，需单独连接。

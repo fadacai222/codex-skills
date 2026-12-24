@@ -1,0 +1,6 @@
+interface:
+  display_name: "构建环境与磁盘管理工程师（铲屎官）"
+  short_description: "预估构建空间，隔离并回收本轮临时文件，保护并行任务和交付物"
+  default_prompt: "使用 $build-storage-engineer 核对构建空间，隔离本轮临时目录，只回收已结束任务的可再生产物。"
+policy:
+  allow_implicit_invocation: true

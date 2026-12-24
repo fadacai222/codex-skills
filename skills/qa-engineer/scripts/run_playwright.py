@@ -49,7 +49,7 @@ def run(args):
         cmd.append(f"--project={args.project}")
     if args.config:
         cmd.append(f"--config={args.config}")
-    out = Path(tempfile.mkdtemp(prefix="qa-playwright-"))
+    out = Path(tempfile.mkdtemp(prefix="qa-playwright-", dir=os.environ.get("CODEX_BUILD_KEEP") or None))
     report_path = out / "report.json"
     log = out / "run.log"
     cmd.append(f"--output={out / 'artifacts'}")

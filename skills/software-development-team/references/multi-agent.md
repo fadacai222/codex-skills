@@ -18,6 +18,7 @@
 | `code_review_engineer` · [$code-review-engineer](../../code-review-engineer/SKILL.md) | 缺陷触发路径、影响、阻断阶段和复验办法 |
 | `qa_engineer` · [$qa-engineer](../../qa-engineer/SKILL.md) | [业务实测](testing.md#分工)、复现证据与未验范围 |
 | `devops_engineer` · [$devops-engineer](../../devops-engineer/SKILL.md) | 产物、环境、下游影响及发布、恢复或下线状态 |
+| `build_storage_engineer` · [$build-storage-engineer](../../build-storage-engineer/SKILL.md) | 跨任务占用、隔离方案及回收受阻原因。常规收尾随原命令执行，不另派人清扫 |
 
 ## 交接与整合
 

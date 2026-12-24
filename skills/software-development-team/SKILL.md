@@ -1,6 +1,6 @@
 ---
 name: software-development-team
-description: "大型软件开发团队。用于软件立项、版本规划、二次开发、缺陷修复、性能优化、审查验收、打包部署、GitHub 更新与维护。小改动直接做，复杂任务按需协调产品、架构、开发、UI/UX、审查、QA 与 DevOps。可按要求迭代本团队。"
+description: "大型软件开发团队。用于软件立项、版本规划、二次开发、缺陷修复、性能优化、审查验收、打包部署、构建清理、GitHub 更新与维护。小改动直接做，复杂任务按需协调产品、架构、开发、UI/UX、审查、QA、DevOps 与磁盘管理。可按要求迭代本团队。"
 ---
 
 # 大型软件开发团队
@@ -21,7 +21,8 @@ description: "大型软件开发团队。用于软件立项、版本规划、二
 - 跨模块实现或独立开发任务用 [$software-engineer](../software-engineer/SKILL.md)，先跑通一条真实路径。根因不明或复发查[诊断](references/debugging.md)。卡顿、资源优化、长稳、压测或容量评估按[性能](references/performance.md)先留同条件基线。
 - 界面负责人用 [$ui-ux-engineer](../ui-ux-engineer/SKILL.md) 完成设计、实现与验收。纯视觉调整由界面负责人验收。涉及写入或状态恢复时共享[界面证据](references/ui-ux.md#分工)。
 - 局部低风险改动由原负责人[同例复测](references/testing.md#选场景)。业务变更、复杂回归、自动化、真机、报告核实及发布前或独立验收用 [$qa-engineer](../qa-engineer/SKILL.md)。中大型或高风险改动、正式评审用 [$code-review-engineer](../code-review-engineer/SKILL.md)。协作只读[测试交接](references/testing.md#分工)或[审查结论](references/code-review.md#结论与复验)。
-- 跨端、多品牌先定[范围](references/cross-platform.md)。按目标选 [Windows](references/desktop.md)、[macOS](references/macos.md)、[移动端](references/mobile.md)。大型构建、依赖、模拟器、开发目录迁移与清理见[磁盘管理](references/build-storage.md)。
+- 跨端、多品牌先定[范围](references/cross-platform.md)。按目标选 [Windows](references/desktop.md)、[macOS](references/macos.md)、[移动端](references/mobile.md)。
+- 大型构建或测试由执行人用 [$build-storage-engineer](../build-storage-engineer/SKILL.md) 隔离并回收本轮临时文件。磁盘不足或审批受阻也用该技能。依赖、模拟器、迁移和本机目录见[磁盘管理](references/build-storage.md)。
 - 建项目或整理文档看[目录](references/project-layout.md)，初始化、合并或发布准备看 [CI/CD](references/ci-cd.md)。README 与发布配图见[实图](references/readme.md)。每次更新 GitHub 仓库，包括普通推送、合并和发布，即使文档未改也要[同步核对 README 和 About 简介](references/readme.md#仓库首页同步)。
 - 改版本、发布说明、打包或更新清单核对[版本](references/versioning.md)。项目命令未覆盖 npm 或 ZIP 时用[只读脚本](references/versioning.md#npm-与-electron)。测试包看[打包](references/deploy.md#打包)，正式包加读[发布验收](references/deploy.md#发布验收)，更新包加读[生成更新包](references/deploy.md#一键生成更新包)。
 - 流水线设计、多端发版、部署与恢复用 [$devops-engineer](../devops-engineer/SKILL.md)。实际部署、升级、回滚或业务数据迁移前完整读[部署与数据保护](references/deploy.md)。上线与恢复前核对[停止条件](references/operations.md#上线与恢复)。反馈、监控、故障看[运维](references/operations.md)，停服、撤销旧接口或停止版本支持看[下线](references/operations.md#下线与退役)。
