@@ -1,0 +1,53 @@
+/* Decorative layers inherit playback from the page and the visible scene. */
+.fx-field, .fx-sparks { pointer-events: none; position: absolute; inset: 0; overflow: hidden; }
+.fx-sparks { mask-image: linear-gradient(transparent, black 20% 78%, transparent); }
+.fx-sparks canvas { display: block; width: 100%; height: 100%; }
+.fx-beam {
+  fill: none; stroke: var(--light, #fff3ae); stroke-width: var(--weight, 3);
+  stroke-linecap: round; stroke-dasharray: var(--trail, 8) calc(100 - var(--trail, 8));
+  filter: drop-shadow(0 0 4px var(--halo, #ffad36)) drop-shadow(0 0 10px var(--halo, #ffad36));
+  animation: fx-lap var(--period, 4s) linear var(--phase, 0s) infinite;
+}
+@keyframes fx-lap { to { stroke-dashoffset: -100; } }
+.fx-glint {
+  position: absolute; width: var(--size, 12%); aspect-ratio: 1; translate: -50% -50%;
+  background: radial-gradient(closest-side,#fff 0 4%,var(--halo,#ffb338) 10%,transparent 80%);
+  mix-blend-mode: screen; pointer-events: none;
+  animation: fx-glint var(--period, 3.6s) ease-in-out var(--phase, 0s) infinite;
+}
+.fx-glint::before, .fx-glint::after {
+  content: ""; position: absolute; inset: 48% -26%;
+  background: linear-gradient(90deg, transparent, #fff 48% 52%, transparent);
+}
+.fx-glint::after { transform: rotate(90deg) scaleX(.5); }
+@keyframes fx-glint {
+  0%, 61%, 100% { opacity: .04; transform: scale(.2) rotate(-14deg); }
+  78% { opacity: 1; transform: scale(1.05) rotate(2deg); }
+  87% { opacity: .6; transform: scale(.7) rotate(6deg); }
+}
+.fx-shine { position: relative; isolation: isolate; overflow: hidden; }
+.fx-shine::before {
+  content: ""; pointer-events: none; position: absolute; inset: -10% auto -10% 0; width: 42%; z-index: -1;
+  background: linear-gradient(100deg,transparent,#fff9 45%,#fff3 72%,transparent);
+  transform: translateX(-160%) skewX(-17deg);
+  animation: fx-shine var(--period, 4.6s) ease-in-out var(--phase, 0s) infinite;
+}
+@keyframes fx-shine { 35%,100% { transform: translateX(360%) skewX(-17deg); } }
+.fx-edge { position: relative; }
+.fx-edge::after {
+  content: ""; pointer-events: none; position: absolute; inset: 0;
+  border-radius: inherit; padding: var(--rim, 1.5px);
+  background: conic-gradient(from var(--fx-angle),transparent 63%,var(--halo,#ffbe57) 85%,var(--light,#fff8c6) 94%,transparent 96%);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude; animation: fx-edge var(--period, 5s) linear var(--phase, 0s) infinite;
+}
+@property --fx-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes fx-edge { to { --fx-angle: 360deg; } }
+:is(.fx-beam,.fx-glint,.fx-loop), .fx-edge::after, .fx-shine::before {
+  animation-play-state: var(--fx-state,running);
+}
+:root[data-motion-paused], [data-fx-idle] { --fx-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  :is(.fx-beam,.fx-glint,.fx-loop), .fx-edge::after, .fx-shine::before { animation: none !important; }
+  .fx-glint, .fx-beam, .fx-sparks { display: none; }
+}

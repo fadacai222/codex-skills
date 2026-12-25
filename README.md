@@ -1,12 +1,12 @@
-# Codex 中文开发技能包
+# Codex 中文开发与美术技能包
 
-在 Codex 里用 `$software-development-team` 描述你想完成的事。简单修改由当前负责人直接处理，复杂任务按需分工。需求和接口已经明确时，可以直接用 `$software-engineer` 实现功能、修复缺陷并验证结果。
+在 Codex 里用 `$software-development-team` 或 `$art-design-team` 描述你想完成的事。简单修改由当前负责人直接处理，复杂任务按需分工。需求和接口已经明确时，可以直接用 `$software-engineer` 实现功能、修复缺陷并验证结果。
 
 [下载 ZIP](https://github.com/fadacai222/codex-skills/archive/refs/heads/main.zip) · [安装](#安装) · [试一次](#试一次) · [选择技能](#选哪个技能) · [配置 Agent](#配置-agent) · [构建清理](#构建清理) · [自动化与真机验收](#自动化与真机验收) · [中文交互检索](#中文交互检索) · [手动安装与更新](#手动安装与更新)
 
 ## 安装
 
-仓库包含 **11 个技能和 8 份可选的 Agent 配置**。团队可协调产品、架构、开发、UI/UX、代码审查、QA、运维和构建环境管理。另有两个技能用于创建专家和编写 README。
+仓库包含 **12 个技能和 17 份可选的 Agent 配置**（8 份开发/UI 岗位 + 9 份美术设计岗位）。可协调产品、架构、开发、美术设计、UI/UX、代码审查、QA、运维和构建环境管理。另有两个技能用于创建专家和编写 README。
 
 首次安装时把下面这段话发给 Codex。它只安装技能。需要按岗位独立委派时，再[配置 Agent](#配置-agent)。如果已有旧版，请先看[更新步骤](#手动安装与更新)，同名目录会被跳过。
 
@@ -14,6 +14,7 @@
 $skill-installer 请从 GitHub 仓库 fadacai222/codex-skills 的 main 分支安装下面这些技能。
 先检查本机已有的技能，跳过同名目录，只安装缺少的项。
 skills/software-development-team
+skills/art-design-team
 skills/product-manager
 skills/software-architect
 skills/software-engineer
@@ -56,6 +57,7 @@ $ui-ux-engineer 只做评审。订单表里我选中了 3 条记录，筛选后�
 | 要做的事 | 技能 | 可以直接发给 Codex 的请求 |
 | --- | --- | --- |
 | 修复问题、开发功能、测试打包 | [大型软件开发团队](skills/software-development-team/SKILL.md) | `$software-development-team 修复设置重启后丢失的问题，用同一个场景复测。` |
+| 品牌官网、视觉定向、文案、平面广告、动效与独立盲审 | [美术设计团队](skills/art-design-team/SKILL.md) | `$art-design-team 为这个产品设计两张构图不同的桌面首屏样稿，先确认方向再做整站。` |
 | 梳理需求、确定本版范围 | [产品经理](skills/product-manager/SKILL.md) | `$product-manager 把上次使用的设备改成按账号记忆，梳理旧设置的归属和验收场景。` |
 | 技术选型、跨端契约与兼容升级 | [软件架构师](skills/software-architect/SKILL.md) | `$software-architect 客户端和后台进程不能同时升级，怎样切换到按账号存储？` |
 | 实现功能或修复共享逻辑 | [高级软件开发工程师](skills/software-engineer/SKILL.md) | `$software-engineer 修复切换账号后旧请求覆盖当前选择的问题，验证切回原账号时选择仍正确。` |
@@ -83,6 +85,15 @@ $ui-ux-engineer 只做评审。订单表里我选中了 3 条记录，筛选后�
 | QA 测试与验收专家 | `$qa-engineer` | [qa_engineer.toml](agents/qa_engineer.toml) |
 | 构建发布与运维工程师 | `$devops-engineer` | [devops_engineer.toml](agents/devops_engineer.toml) |
 | 构建环境与磁盘管理工程师 | `$build-storage-engineer` | [build_storage_engineer.toml](agents/build_storage_engineer.toml) |
+| 美术总监 | `$art-design-team` | [art_director.toml](agents/art_director.toml) |
+| 文案设计师 | `$art-design-team` | [copywriter.toml](agents/copywriter.toml) |
+| 网页视觉设计师 | `$art-design-team` | [web_visual_designer.toml](agents/web_visual_designer.toml) |
+| 视觉资产设计师 | `$art-design-team` | [visual_artist.toml](agents/visual_artist.toml) |
+| 独立美术审稿师 | `$art-design-team` | [visual_critic.toml](agents/visual_critic.toml) |
+| 品牌设计师 | `$art-design-team` | [brand_designer.toml](agents/brand_designer.toml) |
+| 平面设计师 | `$art-design-team` | [graphic_designer.toml](agents/graphic_designer.toml) |
+| 动效设计师 | `$art-design-team` | [motion_designer.toml](agents/motion_designer.toml) |
+| 三维艺术家 | `$art-design-team` | [three_d_artist.toml](agents/three_d_artist.toml) |
 
 新开对话，在有待审查改动的项目里试一次。
 
@@ -205,6 +216,8 @@ python -B -X utf8 skills/ui-ux-engineer/ui-ux-pro-max/scripts/search.py "复制�
 
 更新时先找到原安装目录。若用过安装器，也检查 `$CODEX_HOME/skills` 或 `~/.codex/skills`。把旧版移到技能目录之外备份，保留自己的修改，再把新版放回原路径。要恢复时换回备份即可。卸载只需移走对应技能文件夹。
 
+从 11 个技能的版本升级时，补装 `art-design-team` 并复制对应的 9 份美术 Agent TOML（按需），同步更新 `software-development-team`、`software-engineer`、`code-review-engineer`、`qa-engineer`、`devops-engineer`、`ui-ux-engineer`、`expert-builder` 及根目录 `ruff.toml`。
+
 从 10 个技能的版本升级时，补装 `build-storage-engineer`，同步更新 `software-development-team`、`software-engineer`、`devops-engineer` 和 `qa-engineer`。需要独立委派磁盘盘点时再复制 `build_storage_engineer.toml`。
 
 更新自动化和真机验收时，替换 `qa-engineer` 目录。使用开发团队时同步 `software-development-team`，已配置独立 QA 岗位的用户一并更新 `qa_engineer.toml`。
@@ -220,7 +233,10 @@ python -B -X utf8 skills/ui-ux-engineer/ui-ux-pro-max/scripts/search.py "复制�
 - 阅读规则、查看模板和写文档无需安装前端依赖。Lucian 检索和导出只用 Python 3 标准库。
 - 构建隔离、空间盘点和临时文件回收使用 Python 3.9+ 标准库。
 - 本地设计检索和 npm 包版本核对使用 Python 3。README 图片检查另需 Git、Python 3.10+、`markdown-it-py` 和 `Pillow`。
-- QA 脚本使用 Python 3 标准库。定向执行另需项目已有的 Node.js、Playwright Test 和对应浏览器。Android 核对需 ADB，iOS 真机自动化需已配对的 Mac 和 Xcode 或相应的设备 CI。
+- QA 脚本使用 Python 3 标准库。定向执行另需项目已有的 Node.js、Playwright Test 和对应浏览器。无 `node_modules/@playwright/test` 时可用 Python 3.11+ 的 `pytest` 搭配 `playwright`/`httpx`。Android 核对需 ADB，iOS 真机自动化需已配对的 Mac 和 Xcode 或相应的设备 CI。
+- 美术脚本（`skills/art-design-team/scripts/`）使用 Python 3.11+。`blind_pack.py` 与 `visual_tools.py` 需 `Pillow`；`record_motion.py` 需 `playwright`、系统 Chrome 与 `ffmpeg`/`ffprobe`（位于 `PATH` 或 `~/.codex/skill-tools/oil-motion/bin`）；SVG 小尺寸验证需 `resvg` 与可选 `svgo`；印前转换按需装 `ImageMagick`；3D 检查/压缩按需装 `@gltf-transform/cli`、`trimesh`、`pygltflib`（Blender 按需安装）。
+- 仓库根目录提供统一静态检查配置 [ruff.toml](ruff.toml)，对技能 Python 脚本运行 `ruff check` 门禁。`Noto Sans SC` / `Noto Serif SC` 两份超大可变字体（共约 41 MiB）未随仓库打包，按需按 [assets/index.md](skills/art-design-team/library/assets/index.md) 指引从上游下载。
+- 通用检索与协作 CLI（按需）：`rg`、`fd`、`jq`、`yq`、`gh`、`mypy` 及目标项目语言工具链（`cargo`、`go`、`java`、`cmake`、`pwsh` 等）。
 - Impeccable 首次运行可能需要联网下载对应平台的引擎。Figma、Mobbin 等外部工具仅在相关任务中使用，需单独连接。
 - 需要独立智能体时，实际分工取决于当前会话支持的角色和权限。
 

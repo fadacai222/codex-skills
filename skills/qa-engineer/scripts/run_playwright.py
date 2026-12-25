@@ -3,11 +3,11 @@
 import argparse
 import json
 import os
-from pathlib import Path
 import re
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 
 from playwright_report import cases, summarize
 
@@ -57,7 +57,7 @@ def run(args):
                PLAYWRIGHT_JSON_ONLY_FAILURES="false")
     print(f"本次证据 {out}", flush=True)
     with log.open("wb") as stream:
-        result = subprocess.run(cmd, env=env, stdout=stream, stderr=subprocess.STDOUT)
+        result = subprocess.run(cmd, check=False, env=env, stdout=stream, stderr=subprocess.STDOUT)
     if not report_path.is_file():
         raise ValueError(f"未生成本次报告，Playwright 退出码 {result.returncode}，查 {log}")
     report = json.loads(report_path.read_text(encoding="utf-8-sig"))

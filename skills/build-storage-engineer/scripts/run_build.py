@@ -2,10 +2,10 @@
 
 import argparse
 import os
-from pathlib import Path
 import shutil
 import sys
 import tempfile
+from pathlib import Path
 
 from cleanup import finish, private_dir
 from disk_usage import check_space, linux_mounts

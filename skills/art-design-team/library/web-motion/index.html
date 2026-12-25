@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网页光效与循环动效</title>
+<link rel="stylesheet" href="light.css">
+<style>
+body{margin:0;padding:6vw;background:#070d19;color:#eff5ff;font:16px/1.65 system-ui,sans-serif}
+main{max-width:1140px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+h1{font-size:clamp(24px,3.2vw,42px);letter-spacing:-.04em}
+button,.sample{font:inherit;padding:.55em 1.1em;border:1px solid #546a91;background:#111c31;color:white;border-radius:12px;white-space:nowrap}
+button{cursor:pointer}button[aria-pressed=false] .resume,button[aria-pressed=true] .pause{display:none}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px}
+article{background:#111c2d;border-radius:22px;overflow:hidden;padding:0 22px 16px}
+h2{font-size:21px;margin:20px 0 0}p{color:#b8cce2;font-size:15px}
+.scene{height:250px;position:relative;display:grid;place-items:center;isolation:isolate;margin:0 -22px;background:radial-gradient(ellipse at center bottom,#223967,#080f23)}
+svg{width:100%;overflow:visible}.fx-glint{left:72%;top:62%}
+.sample{color:#142237;font-weight:750;background:linear-gradient(130deg,#fff2b7,#f8bb56);width:60%;text-align:center;padding:1em;border:0}
+.fx-edge{border-radius:20px;background:#101c35;box-shadow:0 12px 28px #0004;padding:1.6em;--halo:#25aaff;--light:white}
+</style>
+<main>
+<header><h1>网页光效与循环动效</h1><button data-motion-toggle aria-label="暂停动效" aria-pressed="false"><span class="pause">暂停动效</span><span class="resume">继续播放</span></button></header>
+<section>
+<article><div class="scene" data-fx><div class="fx-sparks" aria-hidden="true"></div><svg viewBox="0 0 320 150" aria-hidden="true">
+<ellipse cx="160" cy="84" rx="125" ry="27" fill="none" stroke="#b79460" opacity=".55"/>
+<ellipse class="fx-beam" pathLength="100" cx="160" cy="84" rx="125" ry="27"/>
+<ellipse class="fx-beam" pathLength="100" cx="160" cy="84" rx="114" ry="22" style="--phase:-1.6s;--period:3s;--trail:14;--weight:1"/>
+</svg><i class="fx-glint"></i></div><h2>粒子与光轨</h2><p>沿着舞台、能量环或实体边缘走光。金色粒子向上飘，衬托主体的轮廓。</p></article>
+<article><div class="scene" data-fx><div class="fx-edge">会员权益</div></div><h2>边缘流光</h2><p>一束光沿容器边缘移动，保留中心的阅读空间。适合强调当前档位。</p></article>
+<article><div class="scene" data-fx><div class="fx-shine sample">查看奖励</div></div><h2>材质反光</h2><p>斜光掠过表面后留出停顿。适合主操作和金属铭牌。</p></article>
+</section>
+<p>系统开启“减少动态”时显示静止状态。切换到其他标签页或滚出视口，循环会暂停。</p>
+</main>
+<script src="particles.min.js"></script><script src="light.js"></script></html>

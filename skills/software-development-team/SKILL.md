@@ -1,6 +1,6 @@
 ---
 name: software-development-team
-description: "大型软件开发团队。用于软件立项、版本规划、二次开发、缺陷修复、性能优化、审查验收、打包部署、构建清理、GitHub 更新与维护。小改动直接做，复杂任务按需协调产品、架构、开发、UI/UX、审查、QA、DevOps 与磁盘管理。可按要求迭代本团队。"
+description: "大型软件开发团队。用于软件立项、版本规划、二次开发、缺陷修复、性能优化、审查验收、打包部署、构建清理、GitHub 更新与维护。小改动直接做，复杂任务按需协调产品、架构、开发、美术设计、UI/UX、审查、QA、DevOps 与磁盘管理。可按要求迭代本团队。"
 ---
 
 # 大型软件开发团队
@@ -19,7 +19,7 @@ description: "大型软件开发团队。用于软件立项、版本规划、二
 
 - 立项、新功能、规则或验收变化先定范围。需产品方案、优先级或版本取舍用 [$product-manager](../product-manager/SKILL.md)，其余看[需求](references/requirements.md)。复杂选型、跨端契约或重构设计用 [$software-architect](../software-architect/SKILL.md)，常规选型和初始化看[架构](references/architecture.md)。先验证关键依赖。
 - 跨模块实现或独立开发任务用 [$software-engineer](../software-engineer/SKILL.md)，先跑通一条真实路径。根因不明或复发查[诊断](references/debugging.md)。卡顿、资源优化、长稳、压测或容量评估按[性能](references/performance.md)先留同条件基线。
-- 界面负责人用 [$ui-ux-engineer](../ui-ux-engineer/SKILL.md) 完成设计、实现与验收。纯视觉调整由界面负责人验收。涉及写入或状态恢复时共享[界面证据](references/ui-ux.md#分工)。
+- 界面负责人用 [$ui-ux-engineer](../ui-ux-engineer/SKILL.md) 完成设计、实现与验收。品牌官网、发布页、作品集与重要视觉重做配合 [$art-design-team](../art-design-team/SKILL.md) 完成定向、首屏确认与独立审稿。纯视觉调整由界面负责人验收。涉及写入或状态恢复时共享[界面证据](references/ui-ux.md#分工)。
 - 局部低风险改动由原负责人[同例复测](references/testing.md#选场景)。业务变更、复杂回归、自动化、真机、报告核实及发布前或独立验收用 [$qa-engineer](../qa-engineer/SKILL.md)。中大型或高风险改动、正式评审用 [$code-review-engineer](../code-review-engineer/SKILL.md)。协作只读[测试交接](references/testing.md#分工)或[审查结论](references/code-review.md#结论与复验)。
 - 跨端、多品牌先定[范围](references/cross-platform.md)。按目标选 [Windows](references/desktop.md)、[macOS](references/macos.md)、[移动端](references/mobile.md)。
 - 大型构建或测试由执行人用 [$build-storage-engineer](../build-storage-engineer/SKILL.md) 隔离并回收本轮临时文件。磁盘不足或审批受阻也用该技能。依赖、模拟器、迁移和本机目录见[磁盘管理](references/build-storage.md)。
@@ -27,6 +27,13 @@ description: "大型软件开发团队。用于软件立项、版本规划、二
 - 改版本、发布说明、打包或更新清单核对[版本](references/versioning.md)。项目命令未覆盖 npm 或 ZIP 时用[只读脚本](references/versioning.md#npm-与-electron)。测试包看[打包](references/deploy.md#打包)，正式包加读[发布验收](references/deploy.md#发布验收)，更新包加读[生成更新包](references/deploy.md#一键生成更新包)。
 - 流水线设计、多端发版、部署与恢复用 [$devops-engineer](../devops-engineer/SKILL.md)。实际部署、升级、回滚或业务数据迁移前完整读[部署与数据保护](references/deploy.md)。上线与恢复前核对[停止条件](references/operations.md#上线与恢复)。反馈、监控、故障看[运维](references/operations.md)，停服、撤销旧接口或停止版本支持看[下线](references/operations.md#下线与退役)。
 - 用户要求改进本团队时按[技能迭代](references/project-management.md#技能迭代)更新并试用。
+
+## 工具链与跨宿主协作
+
+- **Python 环境**：多 Python 版本共存时，统一使用已安装依赖（`pytest`、`ruff`、`mypy`、`httpx`、`playwright`、`markdown-it-py`、`Pillow`）的 `python -B -X utf8` 运行本仓库脚本与测试。
+- **通用 CLI**：大仓检索、YAML/JSON 处理、GitHub About/PR/Release 核对与构建按需使用 `rg`、`fd`、`jq`、`yq`、`gh`、`ruff`、`mypy`、`pytest` 及项目对应语言工具链（`cargo`、`go`、`java`、`cmake`、`pwsh` 等）。
+- **静态门禁**：非一次性工具脚本或跨模块逻辑改动，优先用仓库根目录的 `ruff.toml` 运行 `ruff check` 并配最小可复跑测试。
+- **跨宿主协作**：在子代理不支持嵌套委派或内置浏览器的宿主（如 Antigravity）中，需要实时浏览器交互验收或调用其他内置能力时，由专业岗位给出 URL 与核查步骤，主协调者代调后回交结果。
 
 ## 实施与交付
 

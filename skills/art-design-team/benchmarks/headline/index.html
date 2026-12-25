@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>匿名比稿</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;padding:0 3vw 7rem;color:#1e2124;background:#f1f1f0;font:16px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+  header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;padding:2rem 0 1rem}
+  h1,h2,figure{margin:0}
+  h1{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:650}
+  header span{color:#4c5053;font-size:.92rem}
+  nav{position:sticky;top:0;background:#f1f1f0;border-block:1px solid #bbb;display:flex;gap:1.8rem;overflow:auto;white-space:nowrap}
+  nav a{padding:12px 2px;color:inherit;text-underline-offset:.3em;text-decoration:none}
+  nav a:hover,nav a:focus-visible{text-decoration:underline}
+  section{scroll-margin-top:54px;padding-top:1.6rem}
+  h2{font-size:1.18rem;font-weight:600}
+  section div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(28rem,30%)),1fr));gap:2vw}
+  figcaption{font-size:1.05rem;font-weight:650;margin:.55rem 0}
+  figure a{display:block}
+  img{display:block;width:auto;max-width:100%;margin:auto;outline:1px solid #0001}
+  a:focus-visible{outline:3px solid #1857ab;outline-offset:-3px}
+  @media(max-width:600px){nav{gap:1rem}section div{gap:1.5rem}}
+</style>
+<header><h1>匿名比稿</h1><span>点击画面，在新标签页查看原图</span></header>
+<nav aria-label="按画面查看"><a href="#desktop">桌面</a><a href="#phone">手机</a></nav>
+<main><section id="desktop"><h2>桌面</h2><div><figure><figcaption>A</figcaption><a href="A/desktop.png" target="_blank" rel="noopener"><img src="A/desktop.png" alt="A · 桌面" loading="lazy"></a></figure><figure><figcaption>B</figcaption><a href="B/desktop.png" target="_blank" rel="noopener"><img src="B/desktop.png" alt="B · 桌面" loading="lazy"></a></figure></div></section><section id="phone"><h2>手机</h2><div><figure><figcaption>A</figcaption><a href="A/phone.png" target="_blank" rel="noopener"><img src="A/phone.png" alt="A · 手机" loading="lazy"></a></figure><figure><figcaption>B</figcaption><a href="B/phone.png" target="_blank" rel="noopener"><img src="B/phone.png" alt="B · 手机" loading="lazy"></a></figure></div></section></main>
+</html>

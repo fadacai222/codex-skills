@@ -1,0 +1,10 @@
+[
+  ["tap", "a.cta"],
+  ["see", "section:target #sample-title", "检测"],
+  ["tap", "button#raw, label[for=raw]"],
+  ["see", "button#raw[aria-pressed=true], #raw:checked + label", "原图"],
+  ["tap", "button#locate, label[for=marked]"],
+  ["see", "button#locate[aria-pressed=true], #marked:checked + label", "缺陷标记"],
+  ["tap", "button#raw, label[for=raw]"],
+  ["see", "button#raw[aria-pressed=true], #raw:checked + label", "原图"]
+]

@@ -49,7 +49,7 @@ def check_package(shell, package, expected, expected_code):
 def inspect_target(args):
     def adb(*command):
         result = subprocess.run(
-            [args.adb, *command], capture_output=True, encoding="utf-8", timeout=15
+            [args.adb, *command], check=False, capture_output=True, encoding="utf-8", timeout=15
         )
         if result.returncode:
             raise ValueError(result.stderr.strip() or f"ADB 查询失败，退出码 {result.returncode}")

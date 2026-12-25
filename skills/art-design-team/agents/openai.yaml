@@ -1,0 +1,7 @@
+interface:
+  display_name: "美术设计团队"
+  short_description: "识别业务意图，完成品牌、网页、文案与视觉资产创作，设计网页光效和循环动效，独立审稿并核对实装"
+  default_prompt: "使用 $art-design-team 按目标和素材安排设计，比较真实画面，交付经过独立审稿的作品并说明验证范围。"
+
+policy:
+  allow_implicit_invocation: true

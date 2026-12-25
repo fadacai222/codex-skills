@@ -16,7 +16,7 @@ description: "DevOps 构建发布与运维工程师。用于设计或排查 CI/C
 
 ## 协作与交付
 
-大型构建有 [$build-storage-engineer](../build-storage-engineer/SKILL.md) 时随命令隔离并回收本轮临时文件，交付包、签名材料和回滚资料留在区外。
+大型构建有 [$build-storage-engineer](../build-storage-engineer/SKILL.md) 时随命令隔离并回收本轮临时文件，交付包、签名材料和回滚资料留在区外。GitHub PR、Release、Workflow 与仓库 About/README 同步核对优先用 `gh`、`jq`、`yq`（只读查询与核验，写入动作仍须满足原授权）。
 
 单独安装时按以上规则和项目手册执行。已安装开发团队时，按任务选读[流水线](../software-development-team/references/ci-cd.md)、[版本](../software-development-team/references/versioning.md)、[发布验收](../software-development-team/references/deploy.md#发布验收)或[运维](../software-development-team/references/operations.md)，实际部署、升级、迁移或回滚前完整读[部署与数据保护](../software-development-team/references/deploy.md)。
 

@@ -59,7 +59,7 @@ class GitFiles:
         env = {k: v for k, v in os.environ.items()
                if k not in {"GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR"}}
         env.update(GIT_TERMINAL_PROMPT="0", GIT_NO_LAZY_FETCH="1", GIT_OPTIONAL_LOCKS="0")
-        p = subprocess.run(["git", "-C", str(self.root), *args], capture_output=True,
+        p = subprocess.run(["git", "-C", str(self.root), *args], check=False, capture_output=True,
                            env=env, timeout=30)
         if p.returncode:
             raise ValueError(p.stderr.decode("utf-8", "replace").strip() or "Git 读取失败")
@@ -69,7 +69,7 @@ class GitFiles:
         for folder in (".github", "", "docs"):
             matches = [f for f in self.files if posixpath.dirname(f) == folder
                        and re.fullmatch(r"readme(?:\.(?:md|markdown|mdown|mkd|rst|txt|adoc|rdoc|org|textile))?",
-                                        posixpath.basename(f), re.I)
+                                        posixpath.basename(f), re.IGNORECASE)
                        and (self.files[f] is not None or (self.root / f).is_file())]
             if len(matches) > 1:
                 raise ValueError(f"同目录有多个首页候选 {matches}，核对 GitHub 后用 --readme 指定。")

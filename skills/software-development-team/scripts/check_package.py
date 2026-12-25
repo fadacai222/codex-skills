@@ -3,10 +3,10 @@
 import argparse
 import json
 import lzma
-from pathlib import Path
 import sys
-from zipfile import BadZipFile, ZipFile
 import zlib
+from pathlib import Path
+from zipfile import BadZipFile, ZipFile
 
 
 def nonblank(value):
