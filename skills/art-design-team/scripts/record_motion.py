@@ -1,4 +1,4 @@
-"""录制页面静止态、首屏/移动端截图、动态切换状态与 reduced-motion 截图。
+"""录制无人操作主片和动效开关切换短片，截取常规与减少动态画面。
 
   python -B -X utf8 record_motion.py index.html out_dir
   python -B -X utf8 record_motion.py https://example.com out_dir --views desktop phone --duration 4.0
@@ -195,11 +195,13 @@ def check_motion_toggle(page) -> dict:
         if target.is_disabled(timeout=3000):
             return {"found": True, "skipped": True, "reason": "按钮已禁用"}
         initial = read_toggle_state(page, target)
+        # 切换片保留点击前的运动和每次点击后的观察时间。
+        page.wait_for_timeout(1000)
         target.click(timeout=3000)
-        page.wait_for_timeout(400)
+        page.wait_for_timeout(2000)
         after_first = read_toggle_state(page, target)
         target.click(timeout=3000)
-        page.wait_for_timeout(400)
+        page.wait_for_timeout(2000)
         after_second = read_toggle_state(page, target)
         return {
             "found": True,
@@ -241,11 +243,42 @@ def record_view(
     size = {"width": spec["width"], "height": spec["height"]}
     png_path = out_dir / f"{view}.png"
     mp4_path = out_dir / f"{view}.mp4"
+    toggle_path: Path | None = None
     reduced_path = out_dir / f"{view}-reduced.png" if do_reduced else None
     console_errors: list[dict[str, str]] = []
+    page_errors: list[dict[str, str]] = []
     failed_requests: list[dict[str, str]] = []
     toggle_result: dict | None = None
-    raw_webm: Path | None = None
+    phase = "normal"
+
+    def open_page(context):
+        page = context.new_page()
+        page.on(
+            "console",
+            lambda msg: console_errors.append(
+                {"phase": phase, "text": msg.text, "url": (msg.location or {}).get("url", "")}
+            )
+            if msg.type == "error"
+            else None,
+        )
+        page.on(
+            "pageerror",
+            lambda error: page_errors.append({"phase": phase, "text": str(error), "url": page.url}),
+        )
+        page.on(
+            "requestfailed",
+            lambda req: failed_requests.append(
+                {"phase": phase, "url": req.url, "method": req.method, "failure": str(req.failure or "")}
+            ),
+        )
+        page.goto(url, wait_until="domcontentloaded", timeout=30000)
+        try:
+            page.wait_for_load_state("networkidle", timeout=5000)
+        except PlaywrightTimeoutError:
+            pass
+        ready_at = time.monotonic()
+        page.wait_for_timeout(settle * 1000)
+        return page, ready_at
 
     with tempfile.TemporaryDirectory(prefix=f"rec-{view}-") as tmp:
         tmp_dir = Path(tmp)
@@ -258,33 +291,15 @@ def record_view(
         )
         context_created_at = time.monotonic()
         try:
-            page = context.new_page()
-            page.on(
-                "console",
-                lambda msg: console_errors.append(
-                    {"text": msg.text, "url": (msg.location or {}).get("url", "")}
-                )
-                if msg.type == "error"
-                else None,
-            )
-            page.on(
-                "requestfailed",
-                lambda req: failed_requests.append(
-                    {"url": req.url, "method": req.method, "failure": str(req.failure or "")}
-                ),
-            )
-            page.goto(url, wait_until="domcontentloaded", timeout=30000)
-            try:
-                page.wait_for_load_state("networkidle", timeout=5000)
-            except PlaywrightTimeoutError:
-                pass
-            ready_at = time.monotonic()
-            page.wait_for_timeout(max(0.0, settle) * 1000)
+            page, ready_at = open_page(context)
             page.screenshot(path=str(png_path))
             rec_start = time.monotonic()
             page.wait_for_timeout(max(0.0, duration) * 1000)
             if do_toggle:
+                phase = "toggle"
+                toggle_start = time.monotonic()
                 toggle_result = check_motion_toggle(page)
+                toggle_duration = time.monotonic() - toggle_start
             video_obj = page.video
         finally:
             context.close()
@@ -297,11 +312,19 @@ def record_view(
             actual_trim, out_dur, trim_warning = transcode_mp4(
                 ffmpeg, ffprobe, raw_webm, mp4_path, trim_sec, duration, fps
             )
+            if toggle_result and "after_second_click" in toggle_result:
+                toggle_path = out_dir / f"{view}-toggle.mp4"
+                _, clip_duration, warning = transcode_mp4(
+                    ffmpeg, ffprobe, raw_webm, toggle_path, toggle_start - context_created_at, toggle_duration, fps
+                )
+                toggle_result["mp4_duration"] = round(clip_duration, 3) if clip_duration is not None else None
+                if warning:
+                    toggle_result["trim_warning"] = warning
         finally:
-            if raw_webm and raw_webm.exists():
-                raw_webm.unlink(missing_ok=True)
+            raw_webm.unlink(missing_ok=True)
 
     if do_reduced and reduced_path is not None:
+        phase = "reduced"
         r_context = browser.new_context(
             viewport=size,
             is_mobile=spec["is_mobile"],
@@ -309,13 +332,7 @@ def record_view(
             reduced_motion="reduce",
         )
         try:
-            r_page = r_context.new_page()
-            r_page.goto(url, wait_until="domcontentloaded", timeout=30000)
-            try:
-                r_page.wait_for_load_state("networkidle", timeout=3000)
-            except PlaywrightTimeoutError:
-                pass
-            r_page.wait_for_timeout(min(max(0.0, settle), 1.5) * 1000)
+            r_page, _ = open_page(r_context)
             r_page.screenshot(path=str(reduced_path))
         finally:
             r_context.close()
@@ -324,6 +341,7 @@ def record_view(
         "view": view,
         "viewport": size,
         "mp4": str(mp4_path),
+        "toggle_mp4": str(toggle_path) if toggle_path else None,
         "png": str(png_path),
         "reduced_png": str(reduced_path) if reduced_path else None,
         "ready_sec": round(ready_at - context_created_at, 3),
@@ -332,6 +350,7 @@ def record_view(
         "mp4_duration": round(out_dur, 3) if out_dur is not None else None,
         "mp4_size_bytes": mp4_path.stat().st_size if mp4_path.is_file() else 0,
         "console_errors": console_errors,
+        "page_errors": page_errors,
         "failed_requests": failed_requests,
         "toggle_check": toggle_result,
     }
@@ -346,7 +365,7 @@ def parse_args() -> argparse.Namespace:
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("target", help="本地 HTML 路径或 URL")
-    parser.add_argument("out_dir", type=Path, help="输出目录")
+    parser.add_argument("out_dir", type=Path, help="本轮输出目录，不能含上轮录制结果")
     parser.add_argument("--views", nargs="+", default=["desktop", "phone"], help="视口：desktop / phone")
     parser.add_argument("--settle", type=float, default=2.5, help="首屏静置秒数（默认 2.5）")
     parser.add_argument("--duration", type=float, default=6.0, help="录屏时长秒数（默认 6.0）")
@@ -355,7 +374,7 @@ def parse_args() -> argparse.Namespace:
         "--check-toggle",
         action=argparse.BooleanOptionalAction,
         default=True,
-        help="检查 [data-motion-toggle] 切换（默认开启）",
+        help="录制 [data-motion-toggle] 两次切换（默认开启），需回看画面确认暂停和恢复",
     )
     parser.add_argument(
         "--reduced-motion",
@@ -400,6 +419,12 @@ def main() -> int:
         return 1
 
     out_dir = args.out_dir.resolve()
+    outputs = ["motion-report.json"] + [
+        f"{view}{suffix}" for view in VIEWPORTS for suffix in (".mp4", "-toggle.mp4", "-reduced.png")
+    ]
+    if any((out_dir / name).exists() for name in outputs):
+        print(f"{out_dir} 已有录制结果，请为本轮指定新目录，一次录完所需视口。", file=sys.stderr)
+        return 1
     out_dir.mkdir(parents=True, exist_ok=True)
     results = []
 
@@ -424,7 +449,8 @@ def main() -> int:
                 print(
                     f"[{view}] mp4={info['mp4_size_bytes']}B "
                     f"trim={info['trim_sec']}s dur={info['mp4_duration']}s "
-                    f"errors={len(info['console_errors'])} failed={len(info['failed_requests'])}"
+                    f"errors={len(info['console_errors']) + len(info['page_errors'])} "
+                    f"failed={len(info['failed_requests'])}"
                 )
         finally:
             browser.close()

@@ -18,16 +18,29 @@ except ImportError:
     print("当前 Python 缺少 Pillow，请改用 Python 3.11 的 python（不要用 py -3）运行。", file=sys.stderr)
     sys.exit(1)
 
-FFMPEG_FALLBACK = Path.home() / ".codex" / "skill-tools" / "oil-motion" / "bin" / "ffmpeg.exe"
+MEDIA_BIN = Path.home() / ".codex" / "skill-tools" / "oil-motion" / "bin"
 
 
-def find_ffmpeg() -> str | None:
-    found = shutil.which("ffmpeg")
+def find_tool(name: str) -> str:
+    found = shutil.which(name)
     if found:
         return found
-    if FFMPEG_FALLBACK.is_file():
-        return str(FFMPEG_FALLBACK)
-    return None
+    fallback = MEDIA_BIN / f"{name}.exe"
+    if fallback.is_file():
+        return str(fallback)
+    raise RuntimeError(f"找不到 {name}（PATH 及回退路径 {fallback} 均不可用）。")
+
+
+def video_size(ffprobe: str, path: Path) -> str:
+    cmd = [
+        ffprobe, "-v", "error", "-select_streams", "V:0", "-show_entries", "stream=width,height",
+        "-of", "csv=s=x:p=0", str(path),
+    ]
+    res = subprocess.run(cmd, check=False, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=15)
+    size = res.stdout.strip()
+    if res.returncode or not size or "0" in size.split("x"):
+        raise ValueError(f"无法读取视频宽高：{path}。{res.stderr.strip()[-300:]}")
+    return size
 
 
 def strip_video_metadata(ffmpeg: str, src: Path, dst: Path) -> None:
@@ -104,6 +117,8 @@ def collect(folders, views, videos=()):
         raise ValueError(f"视频锚点与图片视图名冲突（video-<视频名>）：{', '.join(collisions)}，请重命名。")
     expected = {}
     video_exts = {}
+    video_sizes = {}
+    ffprobe = find_tool("ffprobe") if videos else None
     groups = []
     for folder in folders:
         images = {}
@@ -130,6 +145,10 @@ def collect(folders, views, videos=()):
             ext = matches[0].suffix.lower()
             if ext != video_exts.setdefault(video, ext):
                 raise ValueError(f"视频 {video} 在各候选中的扩展名不一致（{video_exts[video]} vs {ext}），请统一以防泄露来源。")
+            size = video_size(ffprobe, matches[0])
+            expected_size = video_sizes.setdefault(video, size)
+            if size != expected_size:
+                raise ValueError(f"{folder} 中视频 {video} 尺寸为 {size}，同名视频应为 {expected_size}，请按相同尺寸重录。")
             clips[video] = matches[0]
         groups.append({"images": images, "videos": clips})
     random.SystemRandom().shuffle(groups)
@@ -155,11 +174,7 @@ def main():
             raise ValueError("答案文件不能放在本轮目录内或其上级目录。")
         if key.exists():
             raise ValueError(f"答案文件已存在：{key}")
-        ffmpeg = None
-        if args.videos:
-            ffmpeg = find_ffmpeg()
-            if not ffmpeg:
-                raise RuntimeError(f"找不到 ffmpeg（PATH 及回退路径 {FFMPEG_FALLBACK} 均不可用）。")
+        ffmpeg = find_tool("ffmpeg") if args.videos else None
         groups = collect([p.resolve() for p in args.folders], args.views, args.videos)
         key_written = False
         args.out.mkdir(parents=True, exist_ok=False)

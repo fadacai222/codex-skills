@@ -1,11 +1,10 @@
 """Run with python -B -X utf8 -m unittest discover -s tests -p test_playwright_report.py."""
 import json
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
-
+from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parents[1] / "skills/qa-engineer/scripts/playwright_report.py"
 
@@ -38,7 +37,7 @@ class PlaywrightReport(unittest.TestCase):
     def cli(self, *options):
         return subprocess.run(
             [sys.executable, "-B", "-X", "utf8", SCRIPT, self.path, *options],
-            cwd=self.path.parent, capture_output=True, encoding="utf-8",
+            cwd=self.path.parent, check=False, capture_output=True, encoding="utf-8",
         )
 
     def summary(self, *options):

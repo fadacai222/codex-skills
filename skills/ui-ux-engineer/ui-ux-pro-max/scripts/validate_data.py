@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 Data integrity guardrail for ui-ux-pro-max. Stdlib-only, no pytest dependency,
 so it can run as a standalone pre-publish/CI check:
@@ -25,11 +24,9 @@ import re
 import statistics
 import sys
 from datetime import date
-from pathlib import Path
 from urllib.parse import parse_qs, quote_plus, urlsplit
 
-from core import (CSV_CONFIG, STACK_CONFIG, STACK_CURRENT_APPLICABILITY,
-                  _STACK_COLS, DATA_DIR)
+from core import _STACK_COLS, CSV_CONFIG, DATA_DIR, STACK_CONFIG, STACK_CURRENT_APPLICABILITY
 from reasoning_contract import parse_decision_rules
 
 # REASONING_FILE lives in design_system.py, not core.py -- redeclared here to
@@ -41,9 +38,9 @@ HEX_COLOR = re.compile(r"#[0-9A-Fa-f]{6}")
 STYLE_ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 WCAG_CONFORMANCE = re.compile(
     r"\bWCAG\s+A{2,3}\+?\b|\bWCAG\b.{0,40}\b(?:compliant|compliance)\b",
-    re.I,
+    re.IGNORECASE,
 )
-WCAG_GRADE = re.compile(r"\bWCAG\s+A{1,3}\b", re.I)
+WCAG_GRADE = re.compile(r"\bWCAG\s+A{1,3}\b", re.IGNORECASE)
 CHART_TEXT_FALLBACK = re.compile(r"table|list|summary|text")
 CHART_NON_COLOR_GUIDANCE = re.compile(
     r"color alone|hue alone|alone is insufficient|only distinction|only carriers?|"
@@ -52,7 +49,7 @@ CHART_NON_COLOR_GUIDANCE = re.compile(
 )
 CSS_IMPORT = re.compile(
     r"\s*@import\s+url\((['\"])(https://fonts\.googleapis\.com/css2\?[^'\"]+)\1\);\s*",
-    re.I,
+    re.IGNORECASE,
 )
 FONT_WEIGHT = re.compile(r"(?<!\d)(?:[1-9]00)(?!\d)")
 ICON_IMPORT = re.compile(
@@ -67,7 +64,7 @@ ICON_USAGE_REQUIREMENTS = (
 LANDING_QUANTIFIED_CLAIM = re.compile(
     r"\b\d+(?:\.\d+)?x\b|"
     r"\b(?:increases?|reduces?)\s+(?:engagement|conversion|returns?)\b",
-    re.I,
+    re.IGNORECASE,
 )
 CHART_RISKS = {"risk:low", "risk:conditional", "risk:high"}
 ICON_ROLES = {"decorative", "meaningful", "interactive", "guideline"}
@@ -169,7 +166,7 @@ def contrast_ratio(foreground, background):
 
 
 def _read_rows(filepath):
-    with open(filepath, "r", encoding="utf-8") as f:
+    with open(filepath, encoding="utf-8") as f:
         reader = csv.DictReader(f)
         return reader.fieldnames or [], list(reader)
 
@@ -468,7 +465,7 @@ def _imported_weights(family_declarations):
 
 def _declared_weights(notes):
     weights = set()
-    for match in re.finditer(r"(?:weights?|strictly)[^.;]{0,100}", notes, re.I):
+    for match in re.finditer(r"(?:weights?|strictly)[^.;]{0,100}", notes, re.IGNORECASE):
         weights.update(FONT_WEIGHT.findall(match.group()))
     return weights
 
@@ -722,7 +719,7 @@ def _check_icon_contract(rows, problems):
         imports = row.get("Import Code", "")
         if "IconName" in imports or not ICON_IMPORT.search(imports):
             problems.append(f"[icons:{icon}] invalid or placeholder icon import")
-        if any(not re.search(pattern, usage, re.I)
+        if any(not re.search(pattern, usage, re.IGNORECASE)
                for pattern in ICON_USAGE_REQUIREMENTS):
             problems.append(f"[icons:{icon}] incomplete contextual accessibility guidance")
 
@@ -871,7 +868,7 @@ def _valid_dataset_source_key(source_file, source_key, identity, problems):
         return False
     semantic_headers = [header for header in headers if header != "No"]
     if not any(
-            re.search(rf"\b{re.escape(header)}\b", scope, re.I)
+            re.search(rf"\b{re.escape(header)}\b", scope, re.IGNORECASE)
             for header in semantic_headers):
         problems.append(f"[provenance] dataset scope must bind source fields for {identity}")
         return False

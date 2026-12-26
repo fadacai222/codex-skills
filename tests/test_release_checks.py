@@ -1,12 +1,11 @@
 """Run with python -B -X utf8 -m unittest discover -s tests."""
 import os
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZIP_LZMA, ZipFile
-
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "skills/software-development-team/scripts"
 MEMBER = "app/package.json"
@@ -22,8 +21,8 @@ class ReleaseChecks(unittest.TestCase):
 
     def cli(self, script, *args):
         return subprocess.run(
-            [sys.executable, "-X", "utf8", SCRIPTS / script, *args],
-            cwd=self.root, capture_output=True, encoding="utf-8",
+            [sys.executable, "-B", "-X", "utf8", SCRIPTS / script, *args],
+            cwd=self.root, check=False, capture_output=True, encoding="utf-8",
         )
 
     def assert_blank_rejected(self, command, *options):

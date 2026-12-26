@@ -225,10 +225,11 @@ def pack(out, ours, real, key):
         raise ValueError("答案文件不能放在本轮目录内或其上级目录。")
     if key.exists():
         raise ValueError(f"答案文件已存在：{key}")
-    mine, theirs = lines(ours), lines(real)
+    mine = lines(ours)
+    theirs = [t for t in lines(real) if t not in mine]
     if not mine or len(theirs) * 2 < len(mine):
-        raise ValueError(f"新稿 {len(mine)} 句，对照 {len(theirs)} 句。对照至少要有新稿的一半，否则看不出误判。")
-    deck = [("新稿", t) for t in mine] + [("对照", t) for t in theirs if t not in mine]
+        raise ValueError(f"新稿 {len(mine)} 句，去重后有效对照 {len(theirs)} 句。对照至少要有新稿的一半，否则看不出误判。")
+    deck = [("新稿", t) for t in mine] + [("对照", t) for t in theirs]
     random.SystemRandom().shuffle(deck)
     (out / "review").mkdir(parents=True, exist_ok=False)
     body = "\n".join(f"| {i} | {t.replace('|', '｜')} |  |  |" for i, (_, t) in enumerate(deck, 1))

@@ -6,6 +6,36 @@
 
 每个组件选一个权威字段，供构建、关于页面和更新清单共用。明确标签前缀、Windows 文件版本第四段、构建号与产品版本的映射，日期包序号不能代替产品版本。
 
+## 版本看板
+
+所有会产出安装包、更新包或发布版本的项目默认维护一份，读者是不看代码的负责人。放在产物目录根部，默认 `release/版本看板.md`。项目产物目录另有名称时放在那个目录的根部。已有同类看板就沿用，不另建。首次建立时按 Git 记录和现有产物补录，查不到的写明没有记录，不编造。
+
+最新的在最上面，先总表后详细信息。
+
+```markdown
+| 版本 | 时间 | 更新内容 | 解决的问题 | 状态 |
+| --- | --- | --- | --- | --- |
+| 1.2.0-3 | 2026-01-05 14:30 | 一句话 | 一句话 | 待试用 |
+
+## 详细信息
+
+### 1.2.0-3
+
+- **更新内容**：用户能看到的变化
+- **解决的问题**：原来哪里不好用
+- **验证情况**：实际测了什么，没测什么
+- **已知问题**：没有就写无
+- **安装包**：文件名和位置
+- **来源**：分支、提交，是否含未提交的改动
+```
+
+- 每出一个包就登记，包括内部测试包。用日常说法，不写函数名和内部术语。
+- 同一版本多次打包，编号只增不减，旧包删除后编号也不复用。删包保留记录，状态注明安装包已删。
+- 负责人试用或正式发布后更新状态，标出当前推荐哪一个。
+- 项目有打包脚本时，让脚本在成功后自动登记版本、时间、来源和提交，说明由交付者补齐。登记失败只提醒，不作废已生成的包。
+- 看板纳入版本管理。如果 `.gitignore` 忽略了整个产物目录，把 `release/` 改成 `release/*`，下一行写 `!release/版本看板.md`。保留忽略父目录的规则会让例外失效。用 `git ls-files --cached --others --exclude-standard -- release/版本看板.md` 确认能列出看板，再用 `git check-ignore` 检查实际安装包仍被忽略。
+- 看板不写密钥、客户资料或个人隐私。它不代替面向用户的发布说明。
+
 ## 在本地和 CI 复用同一检查入口
 
 - 构建前核对格式、锁文件中的应用版本、当前版本说明与 README 当前版本。保留示例、历史记录、依赖版本和兼容范围，禁止全局替换。
@@ -14,11 +44,11 @@
 
 ## npm 与 Electron
 
-以源 `package.json` 为准时，在项目目录运行[只读脚本](../scripts/check_package.py)。用 Python 3 标准库，按需组合参数。Windows 示例按默认安装目录给出，其他位置用当前技能下的脚本路径。
+以源 `package.json` 为准时，在项目目录运行[只读脚本](../scripts/check_package.py)。用 Python 3 标准库，按需组合参数。
 
 ```powershell
 $check = Join-Path $HOME '.codex\skills\software-development-team\scripts\check_package.py'
-python -X utf8 $check package.json --lock package-lock.json --zip dist/app.zip app/package.json --require app/main.js
+python -B -X utf8 $check package.json --lock package-lock.json --zip dist/app.zip app/package.json --require app/main.js
 ```
 
 `--lock` 比对顶层版本，若有 `packages` 则同时检查 `packages[""].version`。已解包用 `--unpacked dist/resources/app/package.json`。`--require` 可重复，按 ZIP 完整路径查文件条目。可选检查不适用时省略对应参数，传入空值会报错。脚本精确比对非空版本字符串。格式、ASAR、安装和运行由项目验收。

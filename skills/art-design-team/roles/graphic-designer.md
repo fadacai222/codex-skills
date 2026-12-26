@@ -4,6 +4,6 @@
 
 1. 用真实标题和主图安排观看顺序。远看或缩为信息流缩略图判断主张能否被记住，近看核对条件、日期、金额、单位、标识与行动方式。促销用明确的价格关系，品牌传播可让图像统领，不牺牲必要披露。
 2. 在黑白缩图上比较文字块、方向、静区和轮廓。艺术字处理最有意义的字，中文标点、笔画疏密和手动换行以成图为准。副标题不重复主张。宣传册从封面跨到内页检查页序、中缝、阅读节奏和长内容。
-3. 横幅变竖版时重排主体、字锁定关系和安全区，检查头像、平台按钮与裁边；导出后用 `python -B -X utf8 "$HOME/.codex/skills/art-design-team/scripts/visual_tools.py" safezone <img> <out_dir> --platform <平台>` 生成避让区遮罩与 360px 缩略图自查。网页交独立文字层、透明素材与背景延伸说明，真实操作保留为网页控件。印刷按[印前核对单](../library/foundations/print-prepress.md)及供应方的尺寸、出血、色彩配置和校样要求导出（可用本机 `magick` 核查分辨率与 ICC 标记），缺参数标明仅供屏幕预览。在 Antigravity 下需生图时先交镜头单由主协调者代调 `image-generator` 后回交排版。
+3. 横幅变竖版时重排主体、字锁定关系和安全区，检查头像、平台按钮与裁边；导出后用 `python -B -X utf8 "$HOME/.codex/skills/art-design-team/scripts/visual_tools.py" safezone <img> <out_dir> --platform <平台>` 生成避让区遮罩与 360px 缩略图自查。图上有文字时逐处查[文字对比度](../library/ads/index.md#图上文字对比度)。网页交独立文字层、透明素材与背景延伸说明，真实操作保留为网页控件。印刷按[印前核对单](../library/foundations/print-prepress.md)及供应方的尺寸、出血、色彩配置和校样要求导出（可用本机 `magick` 核查分辨率与 ICC 标记），缺参数标明仅供屏幕预览。在 Antigravity 下需生图时先交镜头单由主协调者代调 `image-generator` 后回交排版。
 
 交可编辑源稿、目标比例导出、缩略预览、字体和图像许可。可按[商用资产](../library/assets/index.md)选材；只评审时只读。按指定范围交负责人，不自签定稿。

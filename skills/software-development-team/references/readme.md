@@ -38,7 +38,7 @@
 
 ```powershell
 $check = Join-Path $HOME '.codex\skills\software-development-team\scripts\check_readme.py'
-python -X utf8 $check --repo . --worktree --shot docs/screenshots/main.png
+python -B -X utf8 $check --repo . --worktree --shot docs/screenshots/main.png
 ```
 
 3. `--shot` 为每张必需实图的仓库根相对路径，可重复。无图形界面项目改用 `--no-ui`。草案用 `--worktree` 读取磁盘上的实际内容，包括未暂存和未被忽略的新文件。仅查暂存内容时改用 `--index`。正式发布改用 `--ref <实际提交或标签>`，省略来源时默认检查 HEAD。工作区通过不能证明图片已提交。额外语言版用 `--readme` 指定文件另查。只有省略参数才使用默认值，显式传空会报错。检查器只核对 Markdown 中的本地图片、引用与必需配图，不判断图里是什么。外链、特殊语法、图像内容和样式靠渲染检查。

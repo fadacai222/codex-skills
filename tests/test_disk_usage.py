@@ -1,15 +1,14 @@
 """只在临时项目中验证容量判断、盘点范围和硬链接计数。"""
 
-from contextlib import redirect_stderr, redirect_stdout
 import importlib.util
-from io import StringIO
 import os
-from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
+from pathlib import Path
 from unittest.mock import mock_open, patch
-
 
 SCRIPT = Path(__file__).resolve().parents[1] / "skills/build-storage-engineer/scripts/disk_usage.py"
 spec = importlib.util.spec_from_file_location("disk_usage", SCRIPT)
@@ -45,7 +44,7 @@ class DiskUsage(unittest.TestCase):
 
     def test_remaining_space_advice(self):
         for total, levels in ((500, (200, 100, 50, 49)), (80, (16, 8, 4, 3))):
-            for free, advice in zip(levels, ("余量充足", "留意", "减少并行", "先腾空间")):
+            for free, advice in zip(levels, ("余量充足", "留意", "减少并行", "先腾空间"), strict=True):
                 with self.subTest(total=total, free=free):
                     code, report = self.cli("--peak-gib", "1", total=total, free=free + 1)
                     self.assertEqual(code, 0, report)

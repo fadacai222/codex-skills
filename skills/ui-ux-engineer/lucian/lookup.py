@@ -1,11 +1,10 @@
 """离线检索 Lucian 中文组件，按编号读取单项源码。"""
 import argparse
-from itertools import combinations, product
 import json
-from pathlib import Path
 import re
+from itertools import combinations, product
+from pathlib import Path
 from zipfile import ZipFile
-
 
 # 只替换含义明确的说法。失败、重试、业务对象等约束必须保留。
 EXPRESSIONS = (
@@ -15,8 +14,11 @@ EXPRESSIONS = (
     (r"拖(?:动|进[去来]?|过[去来]|到(?:这|那)里|入|放)", "拖拽"),
     (r"再试(?:一[次下])?|重新尝试|重来一次", "重试"),
     (r"填错|输错|出错|报错", "错误"),
-    (r"(?:根据|跟随|跟着|随着?)?(?:输入内容|内容|文字|字数|输入)?(?:自动?|自己)?"
-     r"(?:扩高|变高|撑高|长高|增高|升高|增加高度|调整高度|高度自适应)", "自动增高"),
+    (
+        (r"(?:根据|跟随|跟着|随着?)?(?:输入内容|内容|文字|字数|输入)?(?:自动?|自己)?"
+         r"(?:扩高|变高|撑高|长高|增高|升高|增加高度|调整高度|高度自适应)"),
+        "自动增高",
+    ),
     (r"(?:聊天|对话|消息)(?:输入)?框", "聊天输入框"),
     (r"(?:评论|回复)(?:输入)?框", "回复输入框"),
     (r"加载中|载入中?|转圈圈?|转菊花", "加载"),
@@ -237,10 +239,10 @@ def main():
         if not rows:
             # 组合控件可分项参考，失败、成功等状态不能脱离对应操作。
             if len(words) == 2 and not {"失败", "错误", "成功", "重试", "加载"}.intersection(words):
-                groups = [rank(catalog, [w], 1) for w in words]
-                if all(groups):
+                groups = [(word, rank(catalog, [word], 1)) for word in words]
+                if all(matches for _, matches in groups):
                     print("未找到同时匹配的组件。分项参考：")
-                    for word, (item,) in zip(words, groups):
+                    for word, (item,) in groups:
                         print(f"{word} · #{item['id']} {item['title']}")
                     return
             print("无匹配。请改用组件名或动作短词。")

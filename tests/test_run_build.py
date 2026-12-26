@@ -1,11 +1,10 @@
 """从命令行验证构建、并行隔离和延期回收。"""
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import time
 import unittest
-
+from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "skills/build-storage-engineer/scripts"
 PYTHON = [sys.executable, "-B", "-X", "utf8"]
@@ -41,7 +40,7 @@ class BuildCLI(unittest.TestCase):
                 "--", *PYTHON, "-c", BUILD + extra, artifact]
 
     def cli(self, *args, code=0):
-        result = subprocess.run([*PYTHON, *args], cwd=self.cwd, capture_output=True,
+        result = subprocess.run([*PYTHON, *args], cwd=self.cwd, check=False, capture_output=True,
                                 encoding="utf-8", timeout=15)
         self.assertEqual(result.returncode, code, result.stdout + result.stderr)
         self.assertNotIn("Traceback", result.stderr)

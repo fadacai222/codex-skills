@@ -20,16 +20,17 @@
 
 ## 自动录屏与接缝验收
 
-确保 `ffmpeg` 已在 `PATH` 中（或位于 `~/.codex/skill-tools/oil-motion/bin`），配合 Playwright + 系统 Chrome 运行：
+每轮每个候选换用新输出目录，桌面和手机在同一条命令里录制。将 `ffmpeg` 和 `ffprobe` 加入 `PATH`，配合 Playwright + 系统 Chrome 运行：
 
 ```powershell
 python -B -X utf8 "$HOME/.codex/skills/art-design-team/scripts/record_motion.py" path/to/index.html out/motion --settle 2.5 --duration 6.0
 ```
 
 产出：
-- `desktop.mp4`、`phone.mp4`：入场结束后无人操作的连续 H.264 录像（可直接用 `read_file` 看视频核对循环与接缝）。
+- `desktop.mp4`、`phone.mp4` 是无人操作的连续 H.264 主片，用于核对循环与接缝。
+- `desktop-toggle.mp4`、`phone-toggle.mp4` 是切换短片。默认在主片结束后另录，点击可用的 `[data-motion-toggle]` 两次，保留点击前约 1 秒和每次点击后约 2 秒。回看同一运动主体能否停止又继续。未完成两次点击时看报告中的原因，另行实操或补录。
 - `desktop.png`、`phone.png`：静置后首帧参考图。
 - `desktop-reduced.png`、`phone-reduced.png`：`prefers-reduced-motion: reduce` 下的静态替代图。
-- `motion-report.json`：console 错误、失败请求以及 `[data-motion-toggle]` 暂停/恢复状态变化记录。
+- `motion-report.json` 记录主片、切换片和截图路径，以及控制台错误、未捕获的页面异常（`page_errors`）和失败请求。按 `phase` 区分常规、切换和减少动态阶段。`toggle_check` 只记录开关和场景属性，不能证明画面实际暂停或恢复。
 
-如果完整周期长于 6 秒，按实际周期加大 `--duration`（至少覆盖 1 整轮 + 1 秒跨越接缝）。
+`--settle` 同时用于常规和减少动态截图，按内容就绪时间设置。主片 `--duration` 至少覆盖一整轮，再留 1 秒跨越接缝。

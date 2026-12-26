@@ -534,14 +534,19 @@ def detect_icc_info(im: Image.Image) -> tuple[bool, int, bool, str]:
 
 def cmd_imgcheck(args: argparse.Namespace) -> int:
     to_webp = args.to_webp.expanduser().resolve() if args.to_webp else None
-    if to_webp:
-        to_webp.mkdir(parents=True, exist_ok=True)
     if not (1 <= args.quality <= 100):
         raise ValueError("--quality 须在 1–100 之间。")
+    paths = [Path(raw).expanduser().resolve() for raw in args.paths]
+    if to_webp:
+        sources: dict[str, Path] = {}
+        for p in paths:
+            name = p.stem.casefold()
+            if name in sources:
+                raise ValueError(f"输出文件名冲突：{sources[name]} 和 {p} 都会导出为 {p.stem}.webp，请改名或分目录导出。")
+            sources[name] = p
+        to_webp.mkdir(parents=True, exist_ok=True)
 
-    used_stems: set[str] = set()
-    for raw_path in args.paths:
-        p = Path(raw_path).expanduser().resolve()
+    for p in paths:
         if not p.is_file():
             raise FileNotFoundError(f"找不到文件：{p}")
         size_kib = p.stat().st_size / 1024.0
@@ -593,11 +598,7 @@ def cmd_imgcheck(args: argparse.Namespace) -> int:
                 else:
                     frame = frame.convert(target_mode)
 
-                stem = p.stem
-                if stem.casefold() in used_stems:
-                    print(f"  WARNING: 输出文件名冲突，将覆盖 {stem}.webp")
-                used_stems.add(stem.casefold())
-                out_file = to_webp / f"{stem}.webp"
+                out_file = to_webp / f"{p.stem}.webp"
                 frame.info.clear()
                 frame.save(out_file, format="WEBP", quality=args.quality, method=6)
                 out_kib = out_file.stat().st_size / 1024.0

@@ -2,7 +2,7 @@
 
 在 Codex 里用 `$software-development-team` 或 `$art-design-team` 描述你想完成的事。简单修改由当前负责人直接处理，复杂任务按需分工。需求和接口已经明确时，可以直接用 `$software-engineer` 实现功能、修复缺陷并验证结果。
 
-[下载 ZIP](https://github.com/fadacai222/codex-skills/archive/refs/heads/main.zip) · [安装](#安装) · [试一次](#试一次) · [选择技能](#选哪个技能) · [配置 Agent](#配置-agent) · [构建清理](#构建清理) · [自动化与真机验收](#自动化与真机验收) · [中文交互检索](#中文交互检索) · [手动安装与更新](#手动安装与更新)
+[下载 ZIP](https://github.com/fadacai222/codex-skills/archive/refs/heads/main.zip) · [安装](#安装) · [试一次](#试一次) · [选择技能](#选哪个技能) · [官网设计](#官网设计与交付) · [项目交接](#可选的本地项目交接) · [配置 Agent](#配置-agent) · [构建清理](#构建清理) · [自动化与真机验收](#自动化与真机验收) · [中文交互检索](#中文交互检索) · [手动安装与更新](#手动安装与更新)
 
 ## 安装
 
@@ -70,6 +70,26 @@ $ui-ux-engineer 只做评审。订单表里我选中了 3 条记录，筛选后�
 | 编写或审阅 GitHub 首页 | [项目说明文档](skills/crafting-effective-readmes/SKILL.md) | `$crafting-effective-readmes 对照项目入口，检查 README 的安装步骤能否让新用户跑通。` |
 
 团队沿用项目里的 `todolist/`、TODO、Issue 和交接记录。开发交回自测入口和证据，UI/UX 核对操作与反馈，QA 核对业务数据和下一次使用。同一版本、设备和操作下可以共享证据。要求独立验收时由未参与实现的人实测。
+
+## 官网设计与交付
+
+新官网或整站改版先交**两版能直接打开的桌面首屏，由你选**。两版用同一份文案，在主角、布局和阅读顺序里至少改变两项。选定后再做后续板块、内页、手机适配和完整动效。已确认方向或明确要求直接做完整站时跳过选稿。
+
+成品另交[独立审稿](skills/art-design-team/references/blind-review.md)。静态页面检查两端画面和操作。动态页面另看无人操作的完整循环、暂停恢复短片和减少动态模式。截图和录像同轮分组。检查海报、价格等[图上文字](skills/art-design-team/library/ads/index.md#图上文字对比度)时，若成图无法分离文字和背景，用同尺寸无字底图复核。
+
+软件打包时在产物目录维护[版本看板](skills/software-development-team/references/versioning.md#版本看板)，每个包记录更新内容、解决的问题、验证情况、已知问题和文件位置。
+
+## 可选的本地项目交接
+
+已有项目记录可以继续使用。想让两个团队共用本地资料时，把 [opc_auto.py](kit/opc_auto.py) 复制到 `~/OPC-KB/kit/`，在 `~/OPC-KB/公司库/` 准备三份 UTF-8 文件。
+
+| 文件 | 初始内容 |
+| --- | --- |
+| `01-共享规范.md` | 允许复制到项目的共享规范，正文不能为空 |
+| `04-本机项目.md` | 包含标题 `## 项目目录` |
+| `05-最近交付.md` | 包含标题 `# 最近交付` |
+
+启用后，负责人在实际项目里维护 `docs/opc/`，可在项目指令中追加入口。美术与开发共用原需求编号，如 `#42`。只读任务不写库。项目记录已保存、公司库索引未完成时，命令返回 3。修复索引后用相同参数重试，可补齐索引并保留原交接记录。公司库的项目索引包含本机路径，请留在本地。
 
 ## 配置 Agent
 
@@ -234,10 +254,14 @@ python -B -X utf8 skills/ui-ux-engineer/ui-ux-pro-max/scripts/search.py "复制�
 - 构建隔离、空间盘点和临时文件回收使用 Python 3.9+ 标准库。
 - 本地设计检索和 npm 包版本核对使用 Python 3。README 图片检查另需 Git、Python 3.10+、`markdown-it-py` 和 `Pillow`。
 - QA 脚本使用 Python 3 标准库。定向执行另需项目已有的 Node.js、Playwright Test 和对应浏览器。无 `node_modules/@playwright/test` 时可用 Python 3.11+ 的 `pytest` 搭配 `playwright`/`httpx`。Android 核对需 ADB，iOS 真机自动化需已配对的 Mac 和 Xcode 或相应的设备 CI。
-- 美术脚本（`skills/art-design-team/scripts/`）使用 Python 3.11+。`blind_pack.py` 与 `visual_tools.py` 需 `Pillow`；`record_motion.py` 需 `playwright`、系统 Chrome 与 `ffmpeg`/`ffprobe`（位于 `PATH` 或 `~/.codex/skill-tools/oil-motion/bin`）；SVG 小尺寸验证需 `resvg` 与可选 `svgo`；印前转换按需装 `ImageMagick`；3D 检查/压缩按需装 `@gltf-transform/cli`、`trimesh`、`pygltflib`（Blender 按需安装）。
+- 美术脚本使用 Python 3.11+。图片检查、转 WebP 和盲审打包用 `Pillow`。图上文字对比度检查另需 `NumPy`。录像用 `playwright` 和系统 Chrome。录像和视频盲审需 `ffmpeg`、`ffprobe`，放入 `PATH` 或 `~/.codex/skill-tools/oil-motion/bin`。
+- [Taste 试排](skills/ui-ux-engineer/taste/guide.md)使用 Node.js 22+ 和本机浏览器。[GSAP 指南](skills/ui-ux-engineer/gsap/guide.md)随附参考资料和示例代码。[分层视差](skills/art-design-team/library/parallax/guide.md)仅在指定该效果且确认费用后启用。
+- SVG 小尺寸验证需 `resvg` 与可选 `svgo`，印前转换按需装 `ImageMagick`。3D 检查与压缩可用 `@gltf-transform/cli`、`trimesh` 和 `pygltflib`，Blender 按需安装。
 - 仓库根目录提供统一静态检查配置 [ruff.toml](ruff.toml)，对技能 Python 脚本运行 `ruff check` 门禁。`Noto Sans SC` / `Noto Serif SC` 两份超大可变字体（共约 41 MiB）未随仓库打包，按需按 [assets/index.md](skills/art-design-team/library/assets/index.md) 指引从上游下载。
 - 通用检索与协作 CLI（按需）：`rg`、`fd`、`jq`、`yq`、`gh`、`mypy` 及目标项目语言工具链（`cargo`、`go`、`java`、`cmake`、`pwsh` 等）。
 - Impeccable 首次运行可能需要联网下载对应平台的引擎。Figma、Mobbin 等外部工具仅在相关任务中使用，需单独连接。
 - 需要独立智能体时，实际分工取决于当前会话支持的角色和权限。
+
+在仓库根目录运行 `python -B -X utf8 -m unittest discover -s tests` 执行回归测试。完整测试环境需要 Python 3.11+、Git、`markdown-it-py`、`Pillow`、`NumPy`、`playwright`、Chrome 和 FFmpeg。平台专用场景在对应系统运行，字体实图用例还需要 ImageMagick 和对应字体。
 
 [Codex 技能与目录说明](https://developers.openai.com/codex/skills/) · [第三方来源与许可](THIRD_PARTY_NOTICES.md)

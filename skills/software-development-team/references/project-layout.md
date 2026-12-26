@@ -7,6 +7,7 @@
 | 内容 | 默认位置 |
 | --- | --- |
 | 开发协作规则、项目使用说明、版本更新 | `AGENTS.md`、`README.md`、`CHANGELOG.md` |
+| 给负责人看的[版本看板](versioning.md#版本看板) | `release/版本看板.md` |
 | 产品需求、技术架构、产品设计 | `docs/requirements/`、`docs/architecture/`、`docs/design/` |
 | 接口契约、测试方案、部署与发布 | `docs/api/`、`docs/testing/`、`docs/deployment/` |
 | 源码、工程脚本 | `src/`、`scripts/` |

@@ -1,6 +1,6 @@
 interface:
   display_name: "大型软件开发团队"
-  short_description: "小改动直接处理，复杂项目按需协调产品、架构、开发、界面、审查、测试和发布"
+  short_description: "小改动直接处理，复杂项目按需协调产品、架构、开发、美术、界面、审查、测试和发布"
   default_prompt: "使用 $software-development-team 结合当前项目和需求，完成相关开发与验证，说明实际交付结果。"
 
 policy:

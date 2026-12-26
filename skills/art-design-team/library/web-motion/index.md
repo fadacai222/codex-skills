@@ -19,7 +19,7 @@
 | 局部发光微粒 | [particles.min.js](particles.min.js)、[light.js](light.js) | [tsParticles](https://github.com/tsparticles/tsparticles) 基础包 4.6.0，[MIT](tsParticles-LICENSE.txt)。仅在需要粒子时加载 |
 | 金属立体主体、镜面反射 | [Three.js](https://github.com/mrdoob/three.js) | MIT。按需导入几何与材质，使用真实法线、视线和动态光源。少量发光对象优先局部光晕 |
 | 三维场景的强光溢出 | [UnrealBloomPass](https://threejs.org/docs/pages/UnrealBloomPass.html) 或 [postprocessing](https://github.com/pmndrs/postprocessing) 的 BloomEffect | 前者随 Three.js，后者 Zlib。只选一个。用阈值约束高光，比较手机帧率和文字对比 |
-| 编排与状态 | GSAP 配方（可选扩展） | 保留项目既有时间轴；循环与一次入场分开控制 |
+| 编排与状态 | [GSAP 配方](../../../ui-ux-engineer/gsap/guide.md) | 保留项目既有时间轴；循环与一次入场分开控制 |
 
 ## 本地接入
 

@@ -1,12 +1,11 @@
 """每次用独立 CLI 检测进程，避免把测试进程加入作业。"""
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
-
+from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parents[1] / "skills/build-storage-engineer/scripts/lifetime.py"
 CLI = """
@@ -24,7 +23,7 @@ class BuildLifetime(unittest.TestCase):
             cli = subprocess.run(
                 [sys.executable, "-B", "-c", setup + CLI, str(SCRIPT),
                  sys.executable, "-B", "-c", program, *args],
-                cwd=root, input="stdin", text=True, capture_output=True, timeout=15,
+                cwd=root, check=False, input="stdin", text=True, capture_output=True, timeout=15,
             )
             self.assertEqual(cli.returncode, 0, cli.stderr)
             result = json.loads((Path(root) / "result.json").read_text(encoding="ascii"))

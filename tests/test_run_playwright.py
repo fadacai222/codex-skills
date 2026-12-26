@@ -1,18 +1,19 @@
 """定向执行的判定只看本次报告和目标文件。"""
-from contextlib import redirect_stdout
-from io import StringIO
 import os
-from pathlib import Path
-from subprocess import CompletedProcess
 import sys
 import tempfile
-from types import SimpleNamespace
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
+from pathlib import Path
+from subprocess import CompletedProcess
+from types import SimpleNamespace
 from unittest.mock import patch
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "skills/qa-engineer/scripts"
 sys.path.insert(0, str(SCRIPTS))
-import run_playwright as runner
+import run_playwright as runner  # noqa: E402
+
 sys.path.pop(0)
 
 

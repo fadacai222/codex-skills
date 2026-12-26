@@ -1,13 +1,12 @@
 """离线重放 ADB 查询输出。"""
 
-from contextlib import redirect_stderr, redirect_stdout
-from io import StringIO
-from pathlib import Path
 import runpy
 import subprocess
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
+from pathlib import Path
 from unittest.mock import patch
-
 
 SCRIPT = Path(__file__).resolve().parents[1] / "skills/qa-engineer/scripts/android_target.py"
 main = runpy.run_path(str(SCRIPT))["main"]

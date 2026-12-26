@@ -14,6 +14,8 @@
 | `product_manager` · [$product-manager](../../product-manager/SKILL.md) | 本版范围、保留行为与验收场景 |
 | `software_architect` · [$software-architect](../../software-architect/SKILL.md) | 边界、接口样例、验证依据和升级顺序 |
 | `software_engineer` · [$software-engineer](../../software-engineer/SKILL.md) | 模块实现、受影响入口与自测证据 |
+| `art_director` · [$art-design-team](../../art-design-team/SKILL.md) | 视觉定向、专业设计分工、首屏交用户选、独立审稿后定稿 |
+| `visual_critic` · [独立审稿](../../art-design-team/roles/visual-critic.md) | 与创作隔离的看图判断、退稿与复验 |
 | `ui_ux_engineer` · [$ui-ux-engineer](../../ui-ux-engineer/SKILL.md) | 交互实现、反馈与[界面证据](ui-ux.md#分工) |
 | `code_review_engineer` · [$code-review-engineer](../../code-review-engineer/SKILL.md) | 缺陷触发路径、影响、阻断阶段和复验办法 |
 | `qa_engineer` · [$qa-engineer](../../qa-engineer/SKILL.md) | [业务实测](testing.md#分工)、复现证据与未验范围 |

@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """Self-contained HTML preview of a generated design system.
 
 Writes preview.html with inline CSS (no JS framework, no Tailwind CDN).
@@ -7,10 +6,10 @@ Google Fonts are linked when the pairing provides a URL; system-font
 fallbacks keep the page readable offline.
 """
 
-from html import escape
 import os
 import re
 import tempfile
+from html import escape
 from pathlib import Path
 
 from design_system import (
@@ -156,7 +155,6 @@ def format_preview_html(design_system: dict) -> str:
         colors.get("foreground"), "#FFFFFF"
     ) or "#FFFFFF"
     secondary = _css_color(colors.get("secondary"), primary) or primary
-    on_secondary = _css_color(colors.get("on_secondary")) or on_primary
     accent = _css_color(colors.get("accent") or colors.get("cta"), primary) or primary
     on_accent = _css_color(colors.get("on_accent") or colors.get("on_cta")) or on_primary
     destructive = _css_color(colors.get("destructive"), "#DC2626") or "#DC2626"

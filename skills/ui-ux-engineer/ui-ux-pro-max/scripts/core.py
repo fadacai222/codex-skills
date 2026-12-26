@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 UI/UX Pro Max Core - BM25 search engine for UI/UX style guides
 """
@@ -7,10 +6,10 @@ UI/UX Pro Max Core - BM25 search engine for UI/UX style guides
 import csv
 import difflib
 import re
-from pathlib import Path
-from math import log
 from collections import defaultdict
 from itertools import islice
+from math import log
+from pathlib import Path
 
 # ============ CONFIGURATION ============
 DATA_DIR = Path(__file__).parent.parent / "data"
@@ -747,7 +746,7 @@ def _load_csv_snapshot(filepath, attempts=3):
 
     for _ in range(attempts):
         before = _file_signature(filepath)
-        with open(filepath, 'r', encoding='utf-8') as f:
+        with open(filepath, encoding='utf-8') as f:
             rows = list(csv.DictReader(f))
         after = _file_signature(filepath)
         if before == after:
@@ -1337,16 +1336,22 @@ def _stack_row_filter(rows, query, stack):
     has_legacy = "deprecated" in statuses
     requests_legacy = _stack_query_requests_legacy(query, stack)
     if has_legacy and requests_legacy:
-        status_filter = lambda row: row.get("Status") == "deprecated"
         variant = "legacy-only"
+
+        def status_filter(row):
+            return row.get("Status") == "deprecated"
     elif requests_legacy and stack in STACK_CURRENT_VERSIONS:
         return lambda row: False, "legacy-unavailable"
     elif "active" in statuses:
-        status_filter = lambda row: row.get("Status") == "active"
         variant = "current-only"
+
+        def status_filter(row):
+            return row.get("Status") == "active"
     else:
-        status_filter = lambda row: row.get("Status", "unverified") != "deprecated"
         variant = "non-legacy"
+
+        def status_filter(row):
+            return row.get("Status", "unverified") != "deprecated"
 
     if stack != "shadcn":
         return status_filter, variant
@@ -1373,7 +1378,7 @@ def _exact_stack_identifier(rows, query, row_filter):
     identifier = str(query or "").strip()
     if len(identifier) < 6 or re.search(r"\s", identifier):
         return None
-    pattern = re.compile(rf"(?<![A-Za-z0-9_]){re.escape(identifier)}(?![A-Za-z0-9_])", re.I)
+    pattern = re.compile(rf"(?<![A-Za-z0-9_]){re.escape(identifier)}(?![A-Za-z0-9_])", re.IGNORECASE)
     fields = ("Guideline", "Description", "Do", "Don't", "Code Good", "Code Bad")
     matches = [row for row in rows if row_filter(row) and any(
         pattern.search(row.get(field, "")) for field in fields
