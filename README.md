@@ -2,7 +2,19 @@
 
 在 Codex 里用 `$software-development-team` 或 `$art-design-team` 描述你想完成的事。简单修改由当前负责人直接处理，复杂任务按需分工。需求和接口已经明确时，可以直接用 `$software-engineer` 实现功能、修复缺陷并验证结果。
 
-[下载 ZIP](https://github.com/fadacai222/codex-skills/archive/refs/heads/main.zip) · [安装](#安装) · [试一次](#试一次) · [选择技能](#选哪个技能) · [官网设计](#官网设计与交付) · [项目交接](#可选的本地项目交接) · [配置 Agent](#配置-agent) · [构建清理](#构建清理) · [自动化与真机验收](#自动化与真机验收) · [中文交互检索](#中文交互检索) · [手动安装与更新](#手动安装与更新)
+[下载 ZIP](https://github.com/fadacai222/codex-skills/archive/refs/heads/main.zip) · [近期改动](#近期改动) · [安装](#安装) · [试一次](#试一次) · [选择技能](#选哪个技能) · [官网设计](#官网设计与交付) · [项目交接](#可选的本地项目交接) · [配置 Agent](#配置-agent) · [构建清理](#构建清理) · [自动化与真机验收](#自动化与真机验收) · [中文交互检索](#中文交互检索) · [手动安装与更新](#手动安装与更新)
+
+## 近期改动
+
+| 日期 | 改动 | 详情 |
+| --- | --- | --- |
+| 2026-12-26 | 软件团队和 DevOps 推送前会把本批变化写进 README，推送后提供对应分支的改动和提交链接。 | [推送流程](skills/software-development-team/references/readme.md#仓库首页同步) |
+| 2026-12-26 | 官网首屏保留两版供你选择，选定后再完成整页并独立审稿。 | [804853c](https://github.com/fadacai222/codex-skills/commit/804853c421fcdd3efa456d4983252b29f6d147b8) |
+| 2026-12-26 | 新增美术设计团队和 9 个可独立委派的岗位，开发团队也能直接协调美术工作。 | [241aec2](https://github.com/fadacai222/codex-skills/commit/241aec27e07d5066145f97dc0b3ac4c68a629903) |
+| 2026-12-24 | 新增构建环境与磁盘管理工程师，按次隔离和清理构建临时文件，保留可复用的缓存。 | [14ff183](https://github.com/fadacai222/codex-skills/commit/14ff183ca178d53c6c540b3dd04553146937d9ea) |
+| 2026-12-24 | QA 按改动选择自动化测试，真机验收前核对目标设备，交接时区分实测和模拟结果。 | [f406b43](https://github.com/fadacai222/codex-skills/commit/f406b43bed0f9a776849b72018d9d34f5132a312) |
+
+[查看全部提交](https://github.com/fadacai222/codex-skills/commits/main/)
 
 ## 安装
 
@@ -235,6 +247,8 @@ python -B -X utf8 skills/ui-ux-engineer/ui-ux-pro-max/scripts/search.py "复制�
 | 仅当前项目 | 项目根目录下的 `.agents/skills/` |
 
 更新时先找到原安装目录。若用过安装器，也检查 `$CODEX_HOME/skills` 或 `~/.codex/skills`。把旧版移到技能目录之外备份，保留自己的修改，再把新版放回原路径。要恢复时换回备份即可。卸载只需移走对应技能文件夹。
+
+要启用推送前更新 README 的流程，同步更新 `software-development-team`、`devops-engineer` 和 `crafting-effective-readmes`。只推送功能分支时，近期改动显示在该分支的 README，合并后才会出现在默认分支首页。
 
 从 11 个技能的版本升级时，补装 `art-design-team` 并复制对应的 9 份美术 Agent TOML（按需），同步更新 `software-development-team`、`software-engineer`、`code-review-engineer`、`qa-engineer`、`devops-engineer`、`ui-ux-engineer`、`expert-builder` 及根目录 `ruff.toml`。
 

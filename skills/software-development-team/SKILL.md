@@ -34,6 +34,7 @@ description: "大型软件开发团队。用于软件立项、版本规划、二
 - 技能由实际负责人按需使用，无需为调用技能增派人手。优先用专家方法，团队参考只补项目约定和交接。缺角色用通用智能体，缺技能用对应参考。只读本步需要的段落，不重复加载或逐层追读。
 - 中大型任务、复杂依赖或跨会话沿用原 [todolist 与交接](references/project-management.md)，多任务同版核对[版本范围](references/project-management.md#版本范围)。分支、上游、热修与合并见 [Git](references/git-workflow.md)。
 - 本地提交需授权或项目明定。推送、受保护分支合并、生产变更、不可逆数据操作、关键业务或权限决定、显著增费须明确授权。打包、合并、发布分别判断。推送、合并、打标签或运行流水线前核对[下游动作](references/ci-cd.md#自动触发)。
+- 凡涉及推送、同步远端、更新 PR、合并或发布，由交付负责人在提交前调用 [$crafting-effective-readmes](../crafting-effective-readmes/SKILL.md#推送前更新近期改动)，把本批变化写入 README 的“近期改动”并随本批提交。推送前确认候选已包含条目，推送后按[仓库首页同步](references/readme.md#仓库首页同步)核实并给出链接。
 
 ## 按任务选读
 
@@ -43,7 +44,7 @@ description: "大型软件开发团队。用于软件立项、版本规划、二
 - 局部低风险改动由原负责人[同例复测](references/testing.md#选场景)。业务变更、复杂回归、自动化、真机、报告核实及发布前或独立验收用 [$qa-engineer](../qa-engineer/SKILL.md)。中大型或高风险改动、正式评审用 [$code-review-engineer](../code-review-engineer/SKILL.md)。协作只读[测试交接](references/testing.md#分工)或[审查结论](references/code-review.md#结论与复验)。
 - 跨端、多品牌先定[范围](references/cross-platform.md)。按目标选 [Windows](references/desktop.md)、[macOS](references/macos.md)、[移动端](references/mobile.md)。
 - 大型构建或测试由执行人用 [$build-storage-engineer](../build-storage-engineer/SKILL.md) 隔离并回收本轮临时文件。磁盘不足或审批受阻也用该技能。依赖、模拟器、迁移和本机目录见[磁盘管理](references/build-storage.md)。
-- 建项目或整理文档看[目录](references/project-layout.md)，初始化、合并或发布准备看 [CI/CD](references/ci-cd.md)。README 与发布配图见[实图](references/readme.md)。每次更新 GitHub 仓库，包括普通推送、合并和发布，即使文档未改也要[同步核对 README 和 About 简介](references/readme.md#仓库首页同步)。
+- 建项目或整理文档看[目录](references/project-layout.md)，初始化、合并或发布准备看 [CI/CD](references/ci-cd.md)。README、GitHub About 与发布配图见[仓库首页与实图](references/readme.md)。
 - 所有会产出安装包、更新包或发布版本的项目，默认维护给负责人看的[版本看板](references/versioning.md#版本看板)，每出一个包登记一条，没登记不算交付。
 - 改版本、发布说明、打包或更新清单核对[版本](references/versioning.md)。项目命令未覆盖 npm 或 ZIP 时用[只读脚本](references/versioning.md#npm-与-electron)。测试包看[打包](references/deploy.md#打包)，正式包加读[发布验收](references/deploy.md#发布验收)，更新包加读[生成更新包](references/deploy.md#一键生成更新包)。
 - 流水线设计、多端发版、部署与恢复用 [$devops-engineer](../devops-engineer/SKILL.md)。实际部署、升级、回滚或业务数据迁移前完整读[部署与数据保护](references/deploy.md)。上线与恢复前核对[停止条件](references/operations.md#上线与恢复)。反馈、监控、故障看[运维](references/operations.md)，停服、撤销旧接口或停止版本支持看[下线](references/operations.md#下线与退役)。

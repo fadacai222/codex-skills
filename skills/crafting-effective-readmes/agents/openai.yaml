@@ -1,6 +1,6 @@
 interface:
   display_name: "项目说明文档（README）"
-  short_description: "编写或完善 README，介绍项目和使用方法"
+  short_description: "推送前更新近期改动，编写或审阅 README 和使用说明"
 
 policy:
   allow_implicit_invocation: true
